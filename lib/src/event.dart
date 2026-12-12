@@ -124,7 +124,7 @@ void _ask(
 }
 
 void _serviceKeys(VigieState s, String c) {
-  const riskyOnSsh = {'stop', 'disable', 'restart'};
+  const riskyVerbs = {'stop', 'disable', 'restart'};
 
   final svc = s.selectedService;
   if (svc == null) return;
@@ -146,14 +146,22 @@ void _serviceKeys(VigieState s, String c) {
   };
   if (verb.isEmpty) return;
 
-  final reason = riskyOnSsh.contains(verb)
-      ? checkServiceTarget(Platform.environment, n, readAncestorNames())
-      : null;
-
-  if (reason != null) {
-    s.setMessage(s.t.refusalMessage(reason, s.t.verb(verb), n), error: true);
+  if (riskyVerbs.contains(verb) && isCriticalService(n)) {
+    if (!_requireRoot(s)) return;
+    s.prompt = TextPrompt(
+      title: question,
+      label: s.t.typeToConfirm(n),
+      validate: (v) => v == n ? null : s.t.nameMismatch,
+      onSubmit: (v) async {
+        final result = await serviceAction(verb, svc);
+        invalidateServices();
+        return result;
+      },
+      done: (_) => done,
+    );
     return;
   }
+
   _ask(s, question, () async {
     final result = await serviceAction(verb, svc);
     invalidateServices();

@@ -36,6 +36,8 @@ class Strings {
   final String yes;
   final String noKey;
   final String no;
+  final String Function(String name) typeToConfirm;
+  final String nameMismatch;
   final String Function(String name) askStart;
   final String Function(String name) askStop;
   final String Function(String name) askRestart;
@@ -286,6 +288,8 @@ class Strings {
     required this.noServiceManager,
     required this.cpuModel,
     required this.logsBtn,
+    required this.typeToConfirm,
+    required this.nameMismatch,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -332,6 +336,8 @@ final fr = Strings(
   yes: 'Oui',
   noKey: 'n',
   no: 'Non',
+  typeToConfirm: (n) => 'Tapez « $n » pour confirmer',
+  nameMismatch: 'Le nom ne correspond pas',
   askStart: (n) => 'Démarrer $n ?',
   askStop: (n) => 'Arrêter $n ?',
   askRestart: (n) => 'Redémarrer $n ?',
@@ -360,8 +366,6 @@ final fr = Strings(
   refusalMessage: ((r, verb, action) => switch (r) {
     RefusalReason.selfTarget =>
       'Refusé : impossible de $verb votre propre compte.',
-    RefusalReason.sshLockout =>
-      'Refusé : impossible de $verb $action en session SSH, cela couperait votre connexion.',
     RefusalReason.rootTarget =>
       "Refusé : impossible de $verb $action, c'est le compte root,",
     RefusalReason.initTarget =>
@@ -483,6 +487,8 @@ final en = Strings(
   yes: 'Yes',
   noKey: 'n',
   no: 'No',
+  typeToConfirm: (n) => 'Type "$n" to confirm',
+  nameMismatch: 'The name does not match',
   askStart: (n) => 'Start $n?',
   askStop: (n) => 'Stop $n?',
   askRestart: (n) => 'Restart $n?',
@@ -510,8 +516,6 @@ final en = Strings(
   },
   refusalMessage: ((r, verb, action) => switch (r) {
     RefusalReason.selfTarget => "Refused: you can't $verb your own account.",
-    RefusalReason.sshLockout =>
-      "Refused: you can't $verb $action over SSH, it would cut your connection.",
     RefusalReason.rootTarget =>
       "Refused: you can't $verb $action, it's the root account.",
     RefusalReason.initTarget =>

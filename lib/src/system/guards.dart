@@ -1,6 +1,5 @@
 enum RefusalReason {
   selfTarget,
-  sshLockout,
   rootTarget,
   initTarget,
   vigieTarget,
@@ -9,24 +8,20 @@ enum RefusalReason {
 
 enum UserAction { lock, delete, revokeAdmin }
 
-final _sshService = RegExp(r'^(ssh|sshd)(\.service|\.socket)?$');
-final _sshProcess = RegExp(r'^(sshd|sshd-session)$');
 const rootUid = 0;
 const systemdPid = 1;
 
-bool hasSshAncestor(List<String> ancestors) =>
-    ancestors.any((name) => _sshProcess.hasMatch(name));
+const _criticalServices = {'ssh', 'sshd', 'NetworkManager', 'systemd-networkd', 'networking', 'ufw', 'firewalld', 'nftables'};
 
-RefusalReason? checkServiceTarget(
-  Map<String, String> env,
-  String service,
-  List<String> ancestors,
-) {
-  final inSsh = env['SSH_CONNECTION'] != null || hasSshAncestor(ancestors);
-  final targetSsh = _sshService.hasMatch(service);
-  if (inSsh && targetSsh) return RefusalReason.sshLockout;
-  return null;
+bool isCriticalService(String name) {
+  if (name.startsWith('ssh@')) return true;
+
+  final i = name.lastIndexOf('.');
+  final base = i == -1 ? name : name.substring(0, i);
+  
+  return _criticalServices.contains(base);
 }
+
 
 RefusalReason? checkUserTarget({
   required Map<String, String> env,
