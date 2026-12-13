@@ -50,10 +50,12 @@ String _two(int n) {
 String formatLogLine(LogEntry e) {
   final date = e.date;
   final time = date == null
-    ? '--:--:--'
-    : '${_two(date.hour)}:${_two(date.minute)}:${_two(date.second)}';
+      ? '--:--:--'
+      : '${_two(date.hour)}:${_two(date.minute)}:${_two(date.second)}';
 
   final prog = e.program.isEmpty ? '' : '${e.program}: ';
 
-  return '$time' ' ' '$prog${e.message}';
+  return '$time'
+      ' '
+      '$prog${e.message}';
 }

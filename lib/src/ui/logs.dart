@@ -9,7 +9,7 @@ Style _logStyle(Gravity g) => switch (g) {
   Gravity.error => const Style(fg: Color.red),
   Gravity.warning => const Style(fg: Color.yellow),
   Gravity.normal => const Style(),
-  Gravity.debug => const Style(dim: true)
+  Gravity.debug => const Style(dim: true),
 };
 
 void renderLogs(RenderContext ctx, VigieState s, Rect area) {
@@ -23,7 +23,7 @@ void renderLogs(RenderContext ctx, VigieState s, Rect area) {
   );
 
   if (view.loading) {
-     ctx.draw(Text(s.t.logsLoading), inner);
+    ctx.draw(Text(s.t.logsLoading), inner);
     return;
   }
   if (view.entries.isEmpty) {
@@ -39,6 +39,9 @@ void renderLogs(RenderContext ctx, VigieState s, Rect area) {
     final index = view.scroll + i;
     if (index >= view.entries.length) break;
     final entry = view.entries[index];
-    ctx.draw(Text(formatLogLine(entry), style: _logStyle(levelOf(entry.priority))), Rect(inner.x, inner.y + i, inner.width, 1));
+    ctx.draw(
+      Text(formatLogLine(entry), style: _logStyle(levelOf(entry.priority))),
+      Rect(inner.x, inner.y + i, inner.width, 1),
+    );
   }
 }

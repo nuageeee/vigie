@@ -117,6 +117,18 @@ class VigieState {
     return items[table.activeRow.clamp(0, items.length - 1)];
   }
 
+  void _keepSelection<T>(
+    T? before,
+    List<T> items,
+    TableState<T> table,
+    Object Function(T) id,
+  ) {
+    if (before == null) return;
+    final newPos = items.indexWhere((x) => id(x) == id(before));
+    if (newPos == -1) return;
+    table.activeRow = newPos;
+  }
+
   SysUser? get selectedUser => _selected(users, usersTable);
   Proc? get selectedProcess => _selected(processes, processesTable);
   Service? get selectedService => _selected(services, servicesTable);
@@ -140,13 +152,21 @@ class VigieState {
   Future<void> refresh({bool all = false}) async {
     overview = await loadOverview(cpu, net, diskIo);
     ramHistory.push(overview!.memory.first.memPct);
-    if (all || section == Section.users) users = await loadUsers();
+    if (all || section == Section.users) {
+      final before = selectedUser;
+      users = await loadUsers();
+      _keepSelection(before, users, usersTable, (u) => u.uid);
+    }
     if (all || section == Section.process || section == Section.table) {
+      final before = selectedProcess;
       processes = await procSampler.sample();
+      _keepSelection(before, processes, processesTable, (p) => p.pid);
     }
     if ((all || section == Section.services || section == Section.table) &&
         serviceManager == ServiceManager.systemd) {
+      final before = selectedService;
       services = await loadServices();
+      _keepSelection(before, services, servicesTable, (s) => s.name);
     }
   }
 }

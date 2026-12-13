@@ -36,6 +36,8 @@ class Strings {
   final String yes;
   final String noKey;
   final String no;
+  final String Function(String name) typeToConfirm;
+  final String nameMismatch;
   final String Function(String name) askStart;
   final String Function(String name) askStop;
   final String Function(String name) askRestart;
@@ -70,6 +72,7 @@ class Strings {
   final String Function(RefusalReason r, String verb, String action)
   refusalMessage;
   final String Function(String v) verb;
+  final String accountNeedsPassword;
 
   // ─── Saisies ───────────────────────────────────────────────────────────────
   final String newUserTitle;
@@ -134,6 +137,10 @@ class Strings {
   final String adminYes;
   final String locked;
   final String active;
+  final String accountActive;
+  final String accountLocked;
+  final String accountNoPassword;
+  final String stateUnchanged;
 
   final String Function(int count) processesTitle;
   final String noProcesses;
@@ -286,6 +293,13 @@ class Strings {
     required this.noServiceManager,
     required this.cpuModel,
     required this.logsBtn,
+    required this.typeToConfirm,
+    required this.nameMismatch,
+    required this.accountActive,
+    required this.accountLocked,
+    required this.accountNoPassword,
+    required this.accountNeedsPassword,
+    required this.stateUnchanged,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -332,6 +346,8 @@ final fr = Strings(
   yes: 'Oui',
   noKey: 'n',
   no: 'Non',
+  typeToConfirm: (n) => 'Tapez « $n » pour confirmer',
+  nameMismatch: 'Le nom ne correspond pas',
   askStart: (n) => 'Démarrer $n ?',
   askStop: (n) => 'Arrêter $n ?',
   askRestart: (n) => 'Redémarrer $n ?',
@@ -360,8 +376,6 @@ final fr = Strings(
   refusalMessage: ((r, verb, action) => switch (r) {
     RefusalReason.selfTarget =>
       'Refusé : impossible de $verb votre propre compte.',
-    RefusalReason.sshLockout =>
-      'Refusé : impossible de $verb $action en session SSH, cela couperait votre connexion.',
     RefusalReason.rootTarget =>
       "Refusé : impossible de $verb $action, c'est le compte root,",
     RefusalReason.initTarget =>
@@ -393,6 +407,8 @@ final fr = Strings(
   passwordTitle: (n) => ' Mot de passe de $n ',
   passwordLabel: 'Nouveau mot de passe',
   passwordRule: '8 caractères minimum',
+  accountNeedsPassword: 'Définissez d\'abord un mot de passe (touche p)',
+  stateUnchanged: "L'action n'a pas changé l'état du compte",
   promptHelp: ' Entrée valider · Échap annuler',
   btnAdd: 'ajouter',
   btnPassword: 'mot de passe',
@@ -441,6 +457,9 @@ final fr = Strings(
   adminYes: 'oui',
   locked: 'verrouillé',
   active: 'actif',
+  accountActive: 'actif',
+  accountLocked: 'verrouillé',
+  accountNoPassword: 'sans mot de passe',
   processesTitle: (n) => 'Processus ($n) · triés par CPU',
   noProcesses: 'Aucun processus',
   colPid: 'PID',
@@ -483,6 +502,8 @@ final en = Strings(
   yes: 'Yes',
   noKey: 'n',
   no: 'No',
+  typeToConfirm: (n) => 'Type "$n" to confirm',
+  nameMismatch: 'The name does not match',
   askStart: (n) => 'Start $n?',
   askStop: (n) => 'Stop $n?',
   askRestart: (n) => 'Restart $n?',
@@ -510,8 +531,6 @@ final en = Strings(
   },
   refusalMessage: ((r, verb, action) => switch (r) {
     RefusalReason.selfTarget => "Refused: you can't $verb your own account.",
-    RefusalReason.sshLockout =>
-      "Refused: you can't $verb $action over SSH, it would cut your connection.",
     RefusalReason.rootTarget =>
       "Refused: you can't $verb $action, it's the root account.",
     RefusalReason.initTarget =>
@@ -542,6 +561,8 @@ final en = Strings(
   passwordTitle: (n) => ' Password for $n ',
   passwordLabel: 'New password',
   passwordRule: '8 characters minimum',
+  accountNeedsPassword: 'Set a password first (key p)',
+  stateUnchanged: 'The action did not change the account state',
   promptHelp: ' Enter confirm · Esc cancel',
   btnAdd: 'add',
   btnPassword: 'password',
@@ -590,6 +611,9 @@ final en = Strings(
   adminYes: 'yes',
   locked: 'locked',
   active: 'active',
+  accountActive: 'active',
+  accountLocked: 'locked',
+  accountNoPassword: 'no password',
   processesTitle: (n) => 'Processes ($n) · sorted by CPU',
   noProcesses: 'No processes',
   colPid: 'PID',

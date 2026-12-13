@@ -78,5 +78,9 @@ Gravity levelOf(int priority) => switch (priority) {
 
 Future<List<LogEntry>> loadJournal(LogSource source) async {
   final journal = await capture('journalctl', journalArgs(source));
-  return journal.split('\n').map(parseJournalLine).whereType<LogEntry>().toList();
+  return journal
+      .split('\n')
+      .map(parseJournalLine)
+      .whereType<LogEntry>()
+      .toList();
 }

@@ -79,7 +79,7 @@ Future<void> onEvent(VigieState s, Event event, RunHandle handle) async {
     final logs = s.logs;
     if (s.section == Section.logs && logs != null) {
       _openLogs(s, logs.source);
-    } 
+    }
     handle.requestRedraw();
     return;
   }
@@ -124,12 +124,12 @@ void _ask(
 }
 
 void _serviceKeys(VigieState s, String c) {
-  const riskyOnSsh = {'stop', 'disable', 'restart'};
+  const riskyVerbs = {'stop', 'disable', 'restart'};
 
   final svc = s.selectedService;
   if (svc == null) return;
 
-  if (c == 'J') {
+  if (c == 'o') {
     final source = LogSource.unit(svc.name);
     _openLogs(s, source);
     return;
@@ -146,14 +146,22 @@ void _serviceKeys(VigieState s, String c) {
   };
   if (verb.isEmpty) return;
 
-  final reason = riskyOnSsh.contains(verb)
-      ? checkServiceTarget(Platform.environment, n, readAncestorNames())
-      : null;
-
-  if (reason != null) {
-    s.setMessage(s.t.refusalMessage(reason, s.t.verb(verb), n), error: true);
+  if (riskyVerbs.contains(verb) && isCriticalService(n)) {
+    if (!_requireRoot(s)) return;
+    s.prompt = TextPrompt(
+      title: question,
+      label: s.t.typeToConfirm(n),
+      validate: (v) => v == n ? null : s.t.nameMismatch,
+      onSubmit: (v) async {
+        final result = await serviceAction(verb, svc);
+        invalidateServices();
+        return result;
+      },
+      done: (_) => done,
+    );
     return;
   }
+
   _ask(s, question, () async {
     final result = await serviceAction(verb, svc);
     invalidateServices();
@@ -222,8 +230,12 @@ void _userKeys(VigieState s, String c) {
         done: (_) => s.t.passwordChanged(u.name),
       );
     case 'v' when u != null:
+      if (u.state == AccountState.withoutPassword) {
+        s.setMessage(s.t.accountNeedsPassword, error: true);
+        return;
+      }
       const action = UserAction.lock;
-      final unlock = u.locked == true;
+      final unlock = u.state == AccountState.locked;
       final reason = checkUserTarget(
         env: Platform.environment,
         user: u.name,
@@ -239,12 +251,18 @@ void _userKeys(VigieState s, String c) {
         );
         return;
       }
-      _ask(
-        s,
-        unlock ? s.t.askUnlock(u.name) : s.t.askLock(u.name),
-        () => toggleLock(u),
-        unlock ? s.t.userUnlocked(u.name) : s.t.userLocked(u.name),
-      );
+      _ask(s, unlock ? s.t.askUnlock(u.name) : s.t.askLock(u.name), () async {
+        final result = await toggleLock(u);
+        if (!result.ok) return result;
+        final after = (await loadUsers())
+            .where((x) => x.uid == u.uid)
+            .firstOrNull;
+        final expected = unlock ? AccountState.active : AccountState.locked;
+        if (after?.state != expected) {
+          return CmdResult(false, exe: 'usermod', output: s.t.stateUnchanged);
+        }
+        return result;
+      }, unlock ? s.t.userUnlocked(u.name) : s.t.userLocked(u.name));
     case 'g' when u != null:
       const action = UserAction.revokeAdmin;
       final isIn = u.groups.contains(s.adminGroup);
@@ -307,7 +325,7 @@ void _logKeys(VigieState s, KeyEvent e) {
   if (e.char == 'g') logs.scroll = 0;
   if (e.char == 'G') logs.scroll = scrollBottom;
   if (e.key == NamedKey.pageDown) logs.scroll += logs.page;
-  if (e.key == NamedKey.pageUp) logs.scroll  = max(0, logs.scroll - logs.page);
+  if (e.key == NamedKey.pageUp) logs.scroll = max(0, logs.scroll - logs.page);
 }
 
 Future<void> _handlePrompt(VigieState s, TextPrompt p, KeyEvent e) async {

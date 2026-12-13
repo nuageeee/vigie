@@ -51,7 +51,14 @@ void main() {
       ]);
     });
     test('reads the kernel', () {
-      expect(journalArgs(const LogSource.kernel()), ['-k', '-n', '200', '-o', 'json', '--no-pager']);
+      expect(journalArgs(const LogSource.kernel()), [
+        '-k',
+        '-n',
+        '200',
+        '-o',
+        'json',
+        '--no-pager',
+      ]);
     });
     test('uses the requested number of lines', () {
       expect(journalArgs(LogSource.unit('ssh'), lines: 50), contains('50'));
