@@ -72,6 +72,7 @@ class Strings {
   final String Function(RefusalReason r, String verb, String action)
   refusalMessage;
   final String Function(String v) verb;
+  final String accountNeedsPassword;
 
   // ─── Saisies ───────────────────────────────────────────────────────────────
   final String newUserTitle;
@@ -136,6 +137,10 @@ class Strings {
   final String adminYes;
   final String locked;
   final String active;
+  final String accountActive;
+  final String accountLocked;
+  final String accountNoPassword;
+  final String stateUnchanged;
 
   final String Function(int count) processesTitle;
   final String noProcesses;
@@ -290,6 +295,11 @@ class Strings {
     required this.logsBtn,
     required this.typeToConfirm,
     required this.nameMismatch,
+    required this.accountActive,
+    required this.accountLocked,
+    required this.accountNoPassword,
+    required this.accountNeedsPassword,
+    required this.stateUnchanged,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -397,6 +407,8 @@ final fr = Strings(
   passwordTitle: (n) => ' Mot de passe de $n ',
   passwordLabel: 'Nouveau mot de passe',
   passwordRule: '8 caractères minimum',
+  accountNeedsPassword: 'Définissez d\'abord un mot de passe (touche p)',
+  stateUnchanged: "L'action n'a pas changé l'état du compte",
   promptHelp: ' Entrée valider · Échap annuler',
   btnAdd: 'ajouter',
   btnPassword: 'mot de passe',
@@ -445,6 +457,9 @@ final fr = Strings(
   adminYes: 'oui',
   locked: 'verrouillé',
   active: 'actif',
+  accountActive: 'actif',
+  accountLocked: 'verrouillé',
+  accountNoPassword: 'sans mot de passe',
   processesTitle: (n) => 'Processus ($n) · triés par CPU',
   noProcesses: 'Aucun processus',
   colPid: 'PID',
@@ -546,6 +561,8 @@ final en = Strings(
   passwordTitle: (n) => ' Password for $n ',
   passwordLabel: 'New password',
   passwordRule: '8 characters minimum',
+  accountNeedsPassword: 'Set a password first (key p)',
+  stateUnchanged: 'The action did not change the account state',
   promptHelp: ' Enter confirm · Esc cancel',
   btnAdd: 'add',
   btnPassword: 'password',
@@ -594,6 +611,9 @@ final en = Strings(
   adminYes: 'yes',
   locked: 'locked',
   active: 'active',
+  accountActive: 'active',
+  accountLocked: 'locked',
+  accountNoPassword: 'no password',
   processesTitle: (n) => 'Processes ($n) · sorted by CPU',
   noProcesses: 'No processes',
   colPid: 'PID',

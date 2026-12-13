@@ -89,10 +89,11 @@ void renderUsers(RenderContext ctx, VigieState s, Rect area) {
         ),
         TableColumn(
           title: s.t.colState,
-          width: const TableConstraint.length(11),
-          cellBuilder: (u, c) => switch (u.locked) {
-            true => _cell(s.t.locked, c, style: const Style(fg: Color.red)),
-            false => _cell(s.t.active, c, style: const Style(fg: Color.green)),
+          width: const TableConstraint.length(17),
+          cellBuilder: (u, c) => switch (u.state) {
+            AccountState.locked => _cell(s.t.accountLocked, c, style: const Style(fg: Color.red)),
+            AccountState.active => _cell(s.t.accountActive, c, style: const Style(fg: Color.green)),
+            AccountState.withoutPassword => _cell(s.t.accountNoPassword, c, style: const Style(fg: Color.magenta)),
             null => _cell('?', c, style: const Style(dim: true)),
           },
         ),

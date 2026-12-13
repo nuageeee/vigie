@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- In the Services tab, the key to open a service's log is now `o`: `J` was captured by the table's Vim-style navigation and moved the selection down instead.
+
 ### Security
 - Stopping, disabling or restarting a critical service (SSH, network, firewall) now always asks you to type the service name, whether or not Vigie detects an SSH session. The previous check could be bypassed under tmux + sudo, and did not cover network or firewall services.
 - The selected user, process or service is now followed by its identity (UID, PID, name) when the list refreshes, so an action can no longer hit the wrong line after a re-sort.

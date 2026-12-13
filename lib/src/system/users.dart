@@ -6,7 +6,7 @@ class SysUser {
   final String home;
   final String shell;
   final List<String> groups;
-  final bool? locked; // null = inconnu (pas les droits pour lire /etc/shadow)
+  final AccountState? state;
 
   const SysUser(
     this.name,
@@ -14,11 +14,13 @@ class SysUser {
     this.home,
     this.shell,
     this.groups,
-    this.locked,
+    this.state,
   );
 
   bool isAdmin(String adminGroup) => uid == 0 || groups.contains(adminGroup);
 }
+
+enum AccountState { withoutPassword, locked, active }
 
 /// Groupe qui donne les droits sudo : `sudo` (Debian/Ubuntu) ou `wheel` (Arch, Fedora).
 String detectAdminGroup() {
@@ -30,10 +32,15 @@ final usernamePattern = RegExp(r'^[a-z_][a-z0-9_-]{0,31}$');
 
 Future<List<SysUser>> loadUsers() async {
   final shadow = readFile('/etc/shadow');
-  final lockedByName = <String, bool>{};
+  final stateByName = <String, AccountState>{};
+  final today =
+      DateTime.now().millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
   for (final line in shadow.split('\n')) {
     final p = line.split(':');
-    if (p.length > 1) lockedByName[p[0]] = p[1].startsWith('!');
+    if (p.length > 1) {
+      final expire = p.length > 7 ? p[7] : '';
+      stateByName[p[0]] = accountState(p[1], expire, today);
+    }
   }
 
   final groupsByUser = <String, List<String>>{};
@@ -62,7 +69,7 @@ Future<List<SysUser>> loadUsers() async {
         p[5],
         p[6],
         groups,
-        shadow.isEmpty ? null : lockedByName[p[0]],
+        shadow.isEmpty ? null : stateByName[p[0]] ?? AccountState.active,
       ),
     );
   }
@@ -78,11 +85,24 @@ Future<CmdResult> deleteUser(SysUser u) => run('userdel', ['-r', u.name]);
 Future<CmdResult> setPassword(SysUser u, String password) =>
     run('chpasswd', [], stdinData: '${u.name}:$password\n');
 
-Future<CmdResult> toggleLock(SysUser u) => u.locked == true
-    ? run('usermod', ['-U', u.name])
-    : run('usermod', ['-L', u.name]);
+Future<CmdResult> toggleLock(SysUser u) => u.state == AccountState.locked
+    ? run('usermod', ['-U', '-e', '', u.name])
+    : run('usermod', ['-L', '-e', '1', u.name]);
 
 Future<CmdResult> toggleAdmin(SysUser u, String adminGroup) =>
     u.groups.contains(adminGroup)
     ? run('gpasswd', ['-d', u.name, adminGroup])
     : run('gpasswd', ['-a', u.name, adminGroup]);
+
+const _noPassword = {'!', '!!', '*', ''};
+
+AccountState accountState(String password, String expire, int today) {
+  final expireNum = int.tryParse(expire);
+  if (expireNum != null && expireNum <= today) return AccountState.locked;
+
+  if (password.startsWith(r'!$')) return AccountState.locked;
+
+  if (_noPassword.contains(password)) return AccountState.withoutPassword;
+
+  return AccountState.active;
+}

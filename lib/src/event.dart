@@ -230,8 +230,12 @@ void _userKeys(VigieState s, String c) {
         done: (_) => s.t.passwordChanged(u.name),
       );
     case 'v' when u != null:
+      if (u.state == AccountState.withoutPassword) {
+        s.setMessage(s.t.accountNeedsPassword, error: true);
+        return;
+      }
       const action = UserAction.lock;
-      final unlock = u.locked == true;
+      final unlock = u.state == AccountState.locked;
       final reason = checkUserTarget(
         env: Platform.environment,
         user: u.name,
@@ -250,7 +254,16 @@ void _userKeys(VigieState s, String c) {
       _ask(
         s,
         unlock ? s.t.askUnlock(u.name) : s.t.askLock(u.name),
-        () => toggleLock(u),
+        () async {
+          final result = await toggleLock(u);
+          if (!result.ok) return result;
+          final after = (await loadUsers()).where((x) => x.uid == u.uid).firstOrNull;
+          final expected = unlock ? AccountState.active : AccountState.locked;
+          if (after?.state != expected) {
+            return CmdResult(false, exe: 'usermod', output: s.t.stateUnchanged);
+          }
+          return result;
+        },
         unlock ? s.t.userUnlocked(u.name) : s.t.userLocked(u.name),
       );
     case 'g' when u != null:
