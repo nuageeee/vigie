@@ -11,17 +11,25 @@ enum UserAction { lock, delete, revokeAdmin }
 const rootUid = 0;
 const systemdPid = 1;
 
-const _criticalServices = {'ssh', 'sshd', 'NetworkManager', 'systemd-networkd', 'networking', 'ufw', 'firewalld', 'nftables'};
+const _criticalServices = {
+  'ssh',
+  'sshd',
+  'NetworkManager',
+  'systemd-networkd',
+  'networking',
+  'ufw',
+  'firewalld',
+  'nftables',
+};
 
 bool isCriticalService(String name) {
   if (name.startsWith('ssh@')) return true;
 
   final i = name.lastIndexOf('.');
   final base = i == -1 ? name : name.substring(0, i);
-  
+
   return _criticalServices.contains(base);
 }
-
 
 RefusalReason? checkUserTarget({
   required Map<String, String> env,

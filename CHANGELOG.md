@@ -1,16 +1,19 @@
 # Changelog
 
-## [Unreleased]
+## [0.12.0] - 2026-12-13
+
+### Security
+- Locking a user now blocks the whole account, not only its password: the account expiry is set in the past, so SSH key logins are refused too. Unlocking clears it.
+- Account states are read properly: active, locked, or no password yet. A new account created by `useradd` is no longer shown as locked, and locking is refused until it has a password.
+- After locking or unlocking, Vigie reads the account state again instead of trusting the exit code, and reports a failure if nothing changed.
+- Stopping, disabling or restarting a critical service (SSH, network, firewall) now always asks you to type the service name, whether or not Vigie detects an SSH session. The previous check could be bypassed under tmux + sudo, and did not cover network or firewall services.
+- The selected user, process or service is now followed by its identity (UID, PID, name) when the list refreshes, so an action can no longer hit the wrong line after a re-sort.
 
 ### Fixed
 - In the Services tab, the key to open a service's log is now `o`: `J` was captured by the table's Vim-style navigation and moved the selection down instead.
 
-### Security
-- Stopping, disabling or restarting a critical service (SSH, network, firewall) now always asks you to type the service name, whether or not Vigie detects an SSH session. The previous check could be bypassed under tmux + sudo, and did not cover network or firewall services.
-- The selected user, process or service is now followed by its identity (UID, PID, name) when the list refreshes, so an action can no longer hit the wrong line after a re-sort.
-
 ### Tests
-- `isCriticalService` (6 cases).
+- `isCriticalService` (6 cases), `accountState` (8 cases).
 
 ## [0.11.0] - 2026-10-27
 
