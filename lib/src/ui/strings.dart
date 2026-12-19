@@ -384,6 +384,8 @@ final fr = Strings(
       "Refusé : impossible de $verb le processus $action, c'est vigie lui-même.",
     RefusalReason.lastAdmin =>
       "Refusé : impossible de $verb $action, c'est le dernier compte administrateur.",
+    RefusalReason.ancestorTarget =>
+      "Refusé : impossible de $verb le processus $action, Vigie en dépend (le tuer couperait votre session).",
   }),
   serviceStarted: (n) => '$n démarré',
   serviceStopped: (n) => '$n arrêté',
@@ -539,6 +541,8 @@ final en = Strings(
       "Refused: you can't $verb the process $action, it's Vigie itself.",
     RefusalReason.lastAdmin =>
       "Refused: you can't $verb $action, it's the last administrator account.",
+    RefusalReason.ancestorTarget =>
+      "Refused: you can't $verb the process $action, Vigie depends on it (killing it would end your session).",
   }),
   serviceStarted: (n) => '$n started',
   serviceStopped: (n) => '$n stopped',

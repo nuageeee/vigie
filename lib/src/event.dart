@@ -189,7 +189,7 @@ void _processKeys(VigieState s, String c) {
     _ => ('', '', '', false),
   };
   if (verb.isEmpty) return;
-  final reason = checkProcessTarget(p.pid, vigiePid);
+  final reason = checkProcessTarget(p.pid, vigiePid, readAncestorPids());
 
   if (reason != null) {
     s.setMessage(
