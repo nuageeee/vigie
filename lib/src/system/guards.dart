@@ -42,14 +42,19 @@ RefusalReason? checkUserTarget({
   required bool isAdmin,
   required int adminCount,
 }) {
-  if (uid == rootUid && UserAction.delete == action)
+  if (uid == rootUid && UserAction.delete == action) {
     return RefusalReason.rootTarget;
+  }
   if (isAdmin && adminCount <= 1) return RefusalReason.lastAdmin;
   if (env['SUDO_USER'] == user) return RefusalReason.selfTarget;
   return null;
 }
 
-RefusalReason? checkProcessTarget(int targetPid, int vigiePid, List<int> ancestors) {
+RefusalReason? checkProcessTarget(
+  int targetPid,
+  int vigiePid,
+  List<int> ancestors,
+) {
   if (targetPid == systemdPid) return RefusalReason.initTarget;
   if (targetPid == vigiePid) return RefusalReason.vigieTarget;
   if (ancestors.contains(targetPid)) return RefusalReason.ancestorTarget;

@@ -127,7 +127,7 @@ List<String> readAncestorNames() {
   for (var i = 0; i < 64; i++) {
     try {
       final name = readFile('/proc/$current/comm').trim();
-      var stat = parsePpid(readFile('/proc/$current/stat'));
+      final stat = parsePpid(readFile('/proc/$current/stat'));
       parents.add(name);
       if (stat == null || stat <= 1) break;
       current = stat;

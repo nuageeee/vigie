@@ -22,7 +22,7 @@ Filesystem     1024-blocks      Used Available Capacity Mounted on
 tmpfs              2014220         0   2014220       0% /dev/shm
 /dev/sda1         51290592  20480000  28176912      43% /var/lib/docker
 /dev/sdb1        103081248  51540624  46281632      53% /data
-C:\              498000000 300000000 198000000      61% /mnt/c
+C:              498000000 300000000 198000000      61% /mnt/c
 snapfuse            131072    131072         0     100% /snap/core/123
 /dev/loop0           65536     65536         0     100% /snap/core20/1234
 ''';
