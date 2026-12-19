@@ -1,3 +1,5 @@
+import 'package:vigie/src/system/users.dart';
+
 enum RefusalReason {
   selfTarget,
   rootTarget,
@@ -51,3 +53,9 @@ RefusalReason? checkProcessTarget(int targetPid, int vigiePid) {
   if (targetPid == vigiePid) return RefusalReason.vigieTarget;
   return null;
 }
+
+int usableAdminCount(List<SysUser> users, String adminGroup) => users
+    .where(
+      (x) => x.groups.contains(adminGroup) && x.state == AccountState.active,
+    )
+    .length;

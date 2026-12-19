@@ -1,5 +1,6 @@
 import 'package:test/test.dart';
 import 'package:vigie/src/system/guards.dart';
+import 'package:vigie/src/system/users.dart';
 
 const env = {'SUDO_USER': 'nuage'};
 
@@ -213,6 +214,50 @@ void main() {
         ),
         RefusalReason.rootTarget,
       );
+    });
+  });
+  group('usableAdminCount', () {
+    SysUser user(String name, List<String> groups, AccountState? state) =>
+        SysUser(name, 1001, '/home/$name', '/bin/bash', groups, state);
+
+    test('counts active admins', () {
+      final users = [
+        user('alice', ['sudo'], AccountState.active),
+        user('bob', ['sudo'], AccountState.active),
+      ];
+      expect(usableAdminCount(users, 'sudo'), 2);
+    });
+
+    test('ignores locked admins', () {
+      final users = [
+        user('alice', ['sudo'], AccountState.active),
+        user('bob', ['sudo'], AccountState.locked),
+      ];
+      expect(usableAdminCount(users, 'sudo'), 1);
+    });
+
+    test('ignores admins without password', () {
+      final users = [
+        user('alice', ['sudo'], AccountState.active),
+        user('bob', ['sudo'], AccountState.withoutPassword),
+      ];
+      expect(usableAdminCount(users, 'sudo'), 1);
+    });
+
+    test('ignores non-admins', () {
+      final users = [
+        user('alice', ['sudo'], AccountState.active),
+        user('bob', ['users'], AccountState.active),
+      ];
+      expect(usableAdminCount(users, 'sudo'), 1);
+    });
+
+    test('ignores admins with unknown state', () {
+      final users = [
+        user('alice', ['sudo'], AccountState.active),
+        user('bob', ['sudo'], null),
+      ];
+      expect(usableAdminCount(users, 'sudo'), 1);
     });
   });
 }

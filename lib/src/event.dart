@@ -206,9 +206,7 @@ void _processKeys(VigieState s, String c) {
 
 void _userKeys(VigieState s, String c) {
   final u = s.selectedUser;
-  final adminCount = s.users
-      .where((x) => x.groups.contains(s.adminGroup))
-      .length;
+  final adminCount = usableAdminCount(s.users, s.adminGroup);
   switch (c) {
     case 'a':
       if (!_requireRoot(s)) return;
