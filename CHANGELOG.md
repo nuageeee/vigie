@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.0] - 2026-12-19
+
+### Security
+- The "last admin" guard now only counts admins who can actually log in: locked, password-less or unknown accounts are no longer counted.
+- Vigie now refuses to kill its own ancestor processes (your shell, your SSH session, its supervisor): killing them would end your session.
+
+### Changed
+- Release pipeline hardened: build and tests run with a read-only token, GitHub Actions are pinned by commit SHA, the Dart SDK version is fixed, and pub.dev publishing is automated through OIDC (no stored token).
+
+### Tests
+- `usableAdminCount` (5 cases), ancestor protection in `checkProcessTarget` (5 cases).
+
 ## [0.12.0] - 2026-12-13
 
 ### Security
