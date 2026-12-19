@@ -6,6 +6,7 @@ enum RefusalReason {
   initTarget,
   vigieTarget,
   lastAdmin,
+  ancestorTarget,
 }
 
 enum UserAction { lock, delete, revokeAdmin }
@@ -48,9 +49,10 @@ RefusalReason? checkUserTarget({
   return null;
 }
 
-RefusalReason? checkProcessTarget(int targetPid, int vigiePid) {
+RefusalReason? checkProcessTarget(int targetPid, int vigiePid, List<int> ancestors) {
   if (targetPid == systemdPid) return RefusalReason.initTarget;
   if (targetPid == vigiePid) return RefusalReason.vigieTarget;
+  if (ancestors.contains(targetPid)) return RefusalReason.ancestorTarget;
   return null;
 }
 

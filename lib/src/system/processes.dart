@@ -137,3 +137,19 @@ List<String> readAncestorNames() {
   }
   return parents;
 }
+
+List<int> readAncestorPids() {
+  var current = pid;
+  final parents = <int>[];
+  for (var i = 0; i < 64; i++) {
+    try {
+      final parent = parsePpid(readFile('/proc/$current/stat'));
+      if (parent == null || parent <= 1) break;
+      parents.add(parent);
+      current = parent;
+    } catch (_) {
+      break;
+    }
+  }
+  return parents;
+}
