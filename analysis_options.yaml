@@ -11,3 +11,4 @@ linter:
     - prefer_const_declarations     # fixed values should be `const`
     - unawaited_futures             # a Future that is neither awaited nor handled
     - avoid_print                   # no stray debug prints in a TUI
+    - public_member_api_docs
