@@ -7,7 +7,7 @@ import 'package:vigie/src/ui/components/formatters.dart';
 import 'package:vigie/src/ui/dashboard.dart';
 import 'package:vigie/src/ui/strings.dart';
 
-import 'package:vigie/vigie.dart';
+import 'package:vigie/src/state.dart';
 
 const rateLinesHeight = 3;
 const maxBarWidth = 40;
