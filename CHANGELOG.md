@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.13.1] - 2026-12-20
+
+### Changed
+- The public Dart API is now a single documented entry point, `runVigie`: the rest of the code moved to `lib/src/`. Nothing changes when running Vigie.
+- Added a usage example (`example/README.md`) for pub.dev.
+
 ## [0.13.0] - 2026-12-19
 
 ### Security
