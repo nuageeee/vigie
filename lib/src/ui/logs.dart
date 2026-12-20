@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:commander_ui/tui.dart';
 import 'package:vigie/src/system/journal.dart';
 import 'package:vigie/src/ui/components/formatters.dart';
-import 'package:vigie/vigie.dart';
+import 'package:vigie/src/state.dart';
 
 Style _logStyle(Gravity g) => switch (g) {
   Gravity.error => const Style(fg: Color.red),

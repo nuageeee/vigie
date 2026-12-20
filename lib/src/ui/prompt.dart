@@ -1,5 +1,5 @@
 import 'package:commander_ui/tui.dart';
-import 'package:vigie/vigie.dart';
+import 'package:vigie/src/state.dart';
 
 void renderPrompt(RenderContext ctx, TextPrompt p, Rect area) {
   const boxWidth = 56;

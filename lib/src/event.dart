@@ -2,13 +2,13 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:commander_ui/tui.dart';
+import 'package:vigie/src/state.dart';
 import 'package:vigie/src/system/guards.dart';
 import 'package:vigie/src/system/journal.dart';
 import 'package:vigie/src/system/processes.dart';
 import 'package:vigie/src/system/services.dart';
 import 'package:vigie/src/system/shell.dart';
 import 'package:vigie/src/system/users.dart';
-import 'package:vigie/vigie.dart';
 
 Future<void> onEvent(VigieState s, Event event, RunHandle handle) async {
   if (event is TickEvent) {
