@@ -17,6 +17,20 @@ echo "deb [signed-by=/etc/apt/keyrings/nuage-apt.gpg] https://vigie.elnuagee.fr 
 sudo apt update && sudo apt install vigie
 ```
 
+### Mise à jour de la clé APT (décembre 2026)
+
+Le dépôt est désormais signé par une nouvelle sous-clé. Si `apt update` affiche une erreur de signature (`NO_PUBKEY` ou `EXPKEYSIG`), retéléchargez la clé une fois :
+
+```bash
+curl -fsSL https://vigie.elnuagee.fr/nuage-apt.gpg | sudo tee /etc/apt/keyrings/nuage-apt.gpg >/dev/null
+sudo apt update
+```
+
+Empreintes attendues (`gpg --show-keys /etc/apt/keyrings/nuage-apt.gpg`) :
+
+- clé principale : `C9B1 00EA 6B05 48F2 E2C8  8C4B 57D1 0015 A1B1 26ED`
+- sous-clé de signature : `F252 0A7E 3E86 8470 4156  2242 5E89 411D EAFF D195`
+
 Mises à jour :
 
 ```bash
