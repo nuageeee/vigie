@@ -228,7 +228,11 @@ void _userKeys(VigieState s, String c) {
         title: s.t.passwordTitle(u.name),
         label: s.t.passwordLabel,
         obscure: true,
-        validate: (v) => v.length >= 8 ? null : s.t.passwordRule,
+        validate: (v) {
+          if (v.length < 8) return s.t.passwordRule;
+          if (hasControlChars(v)) return s.t.passwordControlChars;
+          return null;
+        },
         onSubmit: (v) => setPassword(u, v),
         done: (_) => s.t.passwordChanged(u.name),
       );

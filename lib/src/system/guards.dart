@@ -75,3 +75,7 @@ int? parseLoginUid(String text) {
   if (value == null || value == _unsetLoginUid) return null;
   return value;
 }
+
+bool hasControlChars(String text) =>
+  text.codeUnits.any((c) => c < 32 || c == 127);
+

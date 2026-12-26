@@ -82,6 +82,7 @@ class Strings {
   final String passwordLabel;
   final String passwordRule;
   final String promptHelp;
+  final String passwordControlChars;
 
   // ─── Barre d'actions ───────────────────────────────────────────────────────
   final String btnAdd;
@@ -300,6 +301,7 @@ class Strings {
     required this.accountNoPassword,
     required this.accountNeedsPassword,
     required this.stateUnchanged,
+    required this.passwordControlChars,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -463,6 +465,7 @@ final fr = Strings(
   accountLocked: 'verrouillé',
   accountNoPassword: 'sans mot de passe',
   processesTitle: (n) => 'Processus ($n) · triés par CPU',
+  passwordControlChars: 'Caractères invisibles interdits',
   noProcesses: 'Aucun processus',
   colPid: 'PID',
   colUser: 'Utilisateur',
@@ -617,6 +620,7 @@ final en = Strings(
   active: 'active',
   accountActive: 'active',
   accountLocked: 'locked',
+  passwordControlChars: 'Invisible characters are not allowed',
   accountNoPassword: 'no password',
   processesTitle: (n) => 'Processes ($n) · sorted by CPU',
   noProcesses: 'No processes',
