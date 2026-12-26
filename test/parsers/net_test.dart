@@ -1,5 +1,6 @@
 import 'package:test/test.dart';
-import 'package:vigie/src/system/overview.dart';
+import 'package:vigie/src/system/network.dart';
+
 
 const catExit = '''
 Inter-|   Receive                                                |  Transmit

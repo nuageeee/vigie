@@ -1,9 +1,13 @@
 import 'dart:async';
 
 import 'package:commander_ui/tui.dart';
+import 'package:vigie/src/system/cpu.dart';
+import 'package:vigie/src/system/disks.dart';
 import 'package:vigie/src/system/journal.dart';
+import 'package:vigie/src/system/network.dart';
 import 'package:vigie/src/system/overview.dart';
 import 'package:vigie/src/system/processes.dart';
+import 'package:vigie/src/system/samplers.dart';
 import 'package:vigie/src/system/services.dart';
 import 'package:vigie/src/system/shell.dart';
 import 'package:vigie/src/system/users.dart';

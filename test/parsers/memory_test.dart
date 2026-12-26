@@ -1,5 +1,6 @@
 import 'package:test/test.dart';
-import 'package:vigie/src/system/overview.dart';
+import 'package:vigie/src/system/memory.dart';
+
 
 const sortiCat = '''
 MemTotal:       24021688 kB

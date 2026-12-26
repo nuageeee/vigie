@@ -1,5 +1,6 @@
 import 'package:test/test.dart';
-import 'package:vigie/src/system/overview.dart';
+import 'package:vigie/src/system/cpu.dart';
+
 
 const headExit = '''
 cpu  2627260 15530 3606508 683539755 17686 0 150147 48289 0 0
