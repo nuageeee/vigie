@@ -247,7 +247,7 @@ void _actionBar(RenderContext ctx, VigieState s, Rect area) {
       ('r', s.t.btnRestart, _c('r'), Color.yellow),
       ('e', s.t.btnEnable, _c('e'), Color.cyan),
       ('d', s.t.btnDisable, _c('d'), Color.cyan),
-      ('o', s.t.btnLogs, _c('J'), Color.magenta),
+      ('o', s.t.btnLogs, _c('o'), Color.magenta),
     ],
     Section.logs => <General>[],
   };

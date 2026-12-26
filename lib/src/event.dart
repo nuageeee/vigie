@@ -233,6 +233,7 @@ void _userKeys(VigieState s, String c) {
           if (hasControlChars(v)) return s.t.passwordControlChars;
           return null;
         },
+        confirmLabel: s.t.passwordConfirmLabel,
         onSubmit: (v) => setPassword(u, v),
         done: (_) => s.t.passwordChanged(u.name),
       );
@@ -349,6 +350,17 @@ Future<void> _handlePrompt(VigieState s, TextPrompt p, KeyEvent e) async {
     final err = p.validate?.call(p.value);
     if (err != null) {
       p.error = err;
+      return;
+    }
+    if (p.confirmLabel != null && p.first == null) {
+      p.first = p.value;
+      p.value = '';
+      return;
+    }
+    if (p.confirmLabel != null && p.first != null && p.first != p.value) {
+      p.error = s.t.passwordMismatch;
+      p.first = null;
+      p.value = '';
       return;
     }
     s.prompt = null;
