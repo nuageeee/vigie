@@ -1,0 +1,148 @@
+import 'package:commander_ui/tui.dart';
+import 'package:vigie/src/ui/components/bars.dart';
+
+import 'dart:math';
+
+import 'package:vigie/src/ui/components/formatters.dart';
+import 'package:vigie/src/ui/components/history.dart';
+
+
+import 'package:vigie/src/state.dart';
+
+const memoryLines = 2;
+
+void _box(RenderContext ctx, Rect area, String title) {
+  ctx.draw(Container(border: BorderStyle.single, title: title), area);
+}
+
+// cpuPanels class
+void cpuPanels(RenderContext ctx, VigieState s, Rect area) {
+  final cores = s.cpu.cores;
+  final names = List.generate(cores.length, ((i) => 'C$i'));
+
+  _box(
+    ctx,
+    area,
+    s.t.cpuTitle(
+      cores.length,
+      s.cpu.total.toStringAsFixed(0),
+      s.overview?.cpuTemp,
+    ),
+  );
+
+  final columnsWidth = longestName(names) + maxBarWidth + 8;
+  final barsWidth = 2 * columnsWidth + 4;
+
+  final barsArea = Rect(
+    area.x,
+    area.y,
+    min(area.width, barsWidth),
+    area.height,
+  );
+
+  drawBars(names, cores, ctx, barsArea);
+
+  final historyX = barsArea.x + barsArea.width;
+  final historyWidth = (area.right - 2) - historyX;
+  if (historyWidth < 20) return;
+
+  final hasRoom = area.height - 2 >= 2;
+
+  final o = s.overview;
+
+  final historyY = hasRoom ? area.y + 2 : area.y + 1;
+
+  if (hasRoom && o != null) {
+    final name = wrapText(o.cpuModelName, historyWidth).first;
+    ctx.draw(
+      Text('${s.t.cpuModel} · $name'),
+      Rect(historyX, area.y + 1, historyWidth, 1),
+    );
+  }
+
+  historyLine(
+    ctx,
+    Rect(historyX, historyY, historyWidth, 1),
+    'Total',
+    maxValue: 100,
+    s.cpu.historyTotal.values,
+    '${s.cpu.total.toStringAsFixed(0)}%',
+  );
+}
+
+void diskPanels(RenderContext ctx, VigieState s, Rect area) {
+  final o = s.overview;
+  if (o == null) return;
+
+  final disks = o.disk;
+  final names = disks.map((l) => l.name).toList();
+  final pct = disks.map((l) => l.capacity).toList();
+
+  // une ligne de barre : nom + espace + barre + pourcentage
+  final barRowWidth = longestName(names) + 1 + maxBarWidth + percentWidth;
+
+  final rateArea = Rect(
+    area.x + 2,
+    area.y + disks.length + 3,
+    min(area.width - 4, barRowWidth),
+    rateLinesHeight,
+  );
+
+  final totalUsed = disks.fold<double>(
+    0,
+    (cumul, disks) => cumul + disks.usage,
+  );
+  final convert = formatKb(totalUsed.toInt(), s.t);
+
+  _box(ctx, area, s.t.disksTitle(disks.length, convert));
+
+  drawBars(names, pct, ctx, area);
+
+  ctx.draw(
+    Text(s.t.diskActivity, style: const Style(dim: true)),
+    Rect(rateArea.x, rateArea.y - 1, area.width, 1),
+  );
+
+  rateLines(ctx, s.t, rateArea, s.diskIo, s.t.diskRead, s.t.diskWrite);
+}
+
+void memoryPanels(RenderContext ctx, VigieState s, Rect area) {
+  final o = s.overview;
+  if (o == null) return;
+
+  final memory = o.memory;
+  final totalMemory = memory.fold<double>(
+    0,
+    (cumul, memory) => cumul + memory.total,
+  );
+  final convertMemFree = formatKb(totalMemory.toInt(), s.t);
+  final totalUsed = memory.fold<double>(
+    0,
+    (cumul, memory) => cumul + memory.total - memory.free,
+  );
+  final convert = formatKb(totalUsed.toInt(), s.t);
+
+  _box(ctx, area, s.t.memoryTitle(convert, convertMemFree));
+
+  final names = memory.map((l) => l.name).toList();
+  final pct = memory.map((l) => l.memPct).toList();
+
+  drawBars(names, pct, ctx, area);
+
+  historyLine(
+    ctx,
+    Rect(area.x + 2, area.y + 1 + memoryLines + 1, area.width - 4, 1),
+    'RAM',
+    maxValue: 100,
+    s.ramHistory.values,
+    '${pct.first.toStringAsFixed(0)}%',
+  );
+}
+
+void networkPanels(RenderContext ctx, VigieState s, Rect area) {
+  _box(ctx, area, s.t.network);
+
+  final inner = Rect(area.x + 2, area.y + 1, area.width - 4, area.height - 2);
+
+  rateLines(ctx, s.t, inner, s.net, '↓', '↑');
+}

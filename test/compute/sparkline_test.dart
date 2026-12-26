@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:vigie/src/ui/components/components.dart';
+import 'package:vigie/src/ui/components/history.dart';
 
 void main() {
   group('formatHistory', () {
