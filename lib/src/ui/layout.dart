@@ -5,6 +5,8 @@ import 'package:vigie/src/ui/dashboard.dart';
 import 'package:vigie/src/ui/logs.dart';
 import 'package:vigie/src/ui/prompt.dart';
 import 'package:vigie/src/ui/tables.dart';
+import 'package:vigie/src/ui/tabs/processes.dart';
+import 'package:vigie/src/ui/tabs/users.dart';
 
 typedef General = (String key, String label, KeyEvent ev, Color color);
 

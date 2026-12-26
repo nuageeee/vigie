@@ -5,6 +5,7 @@ import 'package:vigie/src/system/services.dart';
 import 'package:vigie/src/ui/components/components.dart';
 import 'package:vigie/src/ui/components/history.dart';
 import 'package:vigie/src/ui/tables.dart';
+import 'package:vigie/src/ui/tabs/processes.dart';
 
 import '../state.dart';
 

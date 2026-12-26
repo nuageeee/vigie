@@ -1,5 +1,4 @@
 import 'package:commander_ui/tui.dart';
-import 'package:vigie/src/system/samplers.dart';
 import 'package:vigie/src/ui/components/bars.dart';
 
 import 'dart:math';
@@ -7,23 +6,13 @@ import 'dart:math';
 import 'package:vigie/src/ui/components/formatters.dart';
 import 'package:vigie/src/ui/components/history.dart';
 import 'package:vigie/src/ui/dashboard.dart';
-import 'package:vigie/src/ui/strings.dart';
+
 
 import 'package:vigie/src/state.dart';
-
-
-
-
 
 void _box(RenderContext ctx, Rect area, String title) {
   ctx.draw(Container(border: BorderStyle.single, title: title), area);
 }
-
-
-
-
-
-
 
 // cpuPanels class
 void cpuPanels(RenderContext ctx, VigieState s, Rect area) {
