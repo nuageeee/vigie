@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased]
+
+### Security
+- The "not on yourself" guard now recognises you after `su -` and `doas`, not only `sudo`: Vigie checks `SUDO_USER`, `DOAS_USER` and the login UID kept by the kernel (`/proc/self/loginuid`), which `su` and `sudo` do not change.
+- New passwords containing invisible control characters (newline, tab, escape...) are refused: `chpasswd` reads one account per line, so a newline could have changed another account's password.
+- Changing a password now asks for it twice; if both entries differ, you start over.
+- User and service names are now passed to `useradd`, `userdel`, `usermod`, `gpasswd` and `systemctl` after `--`, so a name can never be read as an option.
+
+### Fixed  
+
+- In the action bar, clicking the Log button now opens the service log: it still sent the old J key.
+
+### Changed
+- Internal code reorganised: one file per topic in `lib/src/system/` (CPU, memory, disks, network, samplers) and one file per tab in `lib/src/ui/tabs/`. Nothing changes when running Vigie.
+
+### Tests
+- `parseLoginUid` (4 cases), self-target detection through `doas` and the login UID (4 cases), `hasControlChars` (6 cases).
+
 ## [0.13.1] - 2026-12-20
 
 ### Changed
