@@ -1,4 +1,5 @@
 import 'package:commander_ui/tui.dart';
+import 'package:vigie/src/ui/components/cell.dart';
 import 'package:vigie/src/ui/components/formatters.dart';
 
 import '../state.dart';
@@ -6,17 +7,6 @@ import '../system/processes.dart';
 import '../system/services.dart';
 import '../system/users.dart';
 
-Widget _cell(
-  String text,
-  TableCellState c, {
-  Style style = Style.none,
-  bool highlight = true,
-}) => Text(
-  text,
-  style: highlight && c.isRowActive && c.isFocused
-      ? Style(fg: style.fg, bold: true, reverse: true)
-      : style,
-);
 
 /// Encadre un tableau et rend ses lignes cliquables.
 ///
@@ -71,17 +61,17 @@ void renderUsers(RenderContext ctx, VigieState s, Rect area) {
           title: s.t.colName,
           width: const TableConstraint.fill(2),
           cellBuilder: (u, c) =>
-              _cell(u.name, c, style: const Style(bold: true)),
+              cell(u.name, c, style: const Style(bold: true)),
         ),
         TableColumn(
           title: s.t.colUid,
           width: const TableConstraint.length(6),
-          cellBuilder: (u, c) => _cell('${u.uid}', c),
+          cellBuilder: (u, c) => cell('${u.uid}', c),
         ),
         TableColumn(
           title: s.t.colAdmin,
           width: const TableConstraint.length(6),
-          cellBuilder: (u, c) => _cell(
+          cellBuilder: (u, c) => cell(
             u.isAdmin(s.adminGroup) ? s.t.adminYes : '-',
             c,
             style: Style(fg: u.isAdmin(s.adminGroup) ? Color.yellow : null),
@@ -91,34 +81,34 @@ void renderUsers(RenderContext ctx, VigieState s, Rect area) {
           title: s.t.colState,
           width: const TableConstraint.length(17),
           cellBuilder: (u, c) => switch (u.state) {
-            AccountState.locked => _cell(
+            AccountState.locked => cell(
               s.t.accountLocked,
               c,
               style: const Style(fg: Color.red),
             ),
-            AccountState.active => _cell(
+            AccountState.active => cell(
               s.t.accountActive,
               c,
               style: const Style(fg: Color.green),
             ),
-            AccountState.withoutPassword => _cell(
+            AccountState.withoutPassword => cell(
               s.t.accountNoPassword,
               c,
               style: const Style(fg: Color.magenta),
             ),
-            null => _cell('?', c, style: const Style(dim: true)),
+            null => cell('?', c, style: const Style(dim: true)),
           },
         ),
         TableColumn(
           title: s.t.colShell,
           width: const TableConstraint.fill(2),
-          cellBuilder: (u, c) => _cell(u.shell, c),
+          cellBuilder: (u, c) => cell(u.shell, c),
         ),
         TableColumn(
           title: s.t.colGroups,
           width: const TableConstraint.fill(3),
           cellBuilder: (u, c) =>
-              _cell(u.groups.join(', '), c, style: const Style(dim: true)),
+              cell(u.groups.join(', '), c, style: const Style(dim: true)),
         ),
       ],
     ),
@@ -139,19 +129,19 @@ List<TableColumn<Proc>> processColumns(VigieState s, {bool highlight = true}) {
       width: const TableConstraint.length(7),
       headerAlign: TextAlign.right,
       cellBuilder: (p, c) =>
-          _cell('${p.pid}'.padLeft(7), c, highlight: highlight),
+          cell('${p.pid}'.padLeft(7), c, highlight: highlight),
     ),
     TableColumn(
       title: s.t.colUser,
       width: const TableConstraint.length(12),
       cellBuilder: (p, c) =>
-          _cell(p.user, c, style: const Style(dim: true), highlight: highlight),
+          cell(p.user, c, style: const Style(dim: true), highlight: highlight),
     ),
     TableColumn(
       title: s.t.colCpu,
       width: const TableConstraint.length(6),
       headerAlign: TextAlign.right,
-      cellBuilder: (p, c) => _cell(
+      cellBuilder: (p, c) => cell(
         p.cpu.toStringAsFixed(1).padLeft(6),
         c,
         highlight: highlight,
@@ -162,7 +152,7 @@ List<TableColumn<Proc>> processColumns(VigieState s, {bool highlight = true}) {
       title: s.t.colRam,
       width: const TableConstraint.length(6),
       headerAlign: TextAlign.right,
-      cellBuilder: (p, c) => _cell(
+      cellBuilder: (p, c) => cell(
         p.mem.toStringAsFixed(1).padLeft(6),
         c,
         highlight: highlight,
@@ -174,12 +164,12 @@ List<TableColumn<Proc>> processColumns(VigieState s, {bool highlight = true}) {
       width: const TableConstraint.length(9),
       headerAlign: TextAlign.right,
       cellBuilder: (p, c) =>
-          _cell(formatKb(p.rssKb, s.t).padLeft(9), c, highlight: highlight),
+          cell(formatKb(p.rssKb, s.t).padLeft(9), c, highlight: highlight),
     ),
     TableColumn(
       title: s.t.colCommand,
       width: const TableConstraint.fill(1),
-      cellBuilder: (p, c) => _cell(
+      cellBuilder: (p, c) => cell(
         p.command,
         c,
         style: const Style(bold: true),
@@ -257,18 +247,18 @@ void renderServices(RenderContext ctx, VigieState s, Rect area) {
           title: '',
           width: const TableConstraint.length(1),
           cellBuilder: (svc, c) =>
-              _cell('●', c, style: Style(fg: stateColor(svc) ?? Color.white)),
+              cell('●', c, style: Style(fg: stateColor(svc) ?? Color.white)),
         ),
         TableColumn(
           title: s.t.colService,
           width: const TableConstraint.fill(2),
           cellBuilder: (svc, c) =>
-              _cell(svc.name, c, style: const Style(bold: true)),
+              cell(svc.name, c, style: const Style(bold: true)),
         ),
         TableColumn(
           title: s.t.colState,
           width: const TableConstraint.length(18),
-          cellBuilder: (svc, c) => _cell(
+          cellBuilder: (svc, c) => cell(
             '${svc.active} (${svc.sub})',
             c,
             style: Style(fg: stateColor(svc), dim: stateColor(svc) == null),
@@ -277,7 +267,7 @@ void renderServices(RenderContext ctx, VigieState s, Rect area) {
         TableColumn(
           title: s.t.colBoot,
           width: const TableConstraint.length(9),
-          cellBuilder: (svc, c) => _cell(
+          cellBuilder: (svc, c) => cell(
             svc.enabled,
             c,
             style: Style(
@@ -290,7 +280,7 @@ void renderServices(RenderContext ctx, VigieState s, Rect area) {
           title: s.t.colDescription,
           width: const TableConstraint.fill(3),
           cellBuilder: (svc, c) =>
-              _cell(svc.description, c, style: const Style(dim: true)),
+              cell(svc.description, c, style: const Style(dim: true)),
         ),
       ],
     ),
