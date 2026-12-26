@@ -1,5 +1,5 @@
 import 'package:commander_ui/tui.dart';
-import 'package:vigie/src/system/overview.dart';
+import 'package:vigie/src/system/samplers.dart';
 
 import 'dart:math';
 

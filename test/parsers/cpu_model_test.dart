@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:vigie/src/system/overview.dart';
+import 'package:vigie/src/system/cpu.dart';
 
 void main() {
   group('_cpuModel', () {

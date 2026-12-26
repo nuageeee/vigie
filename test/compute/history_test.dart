@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:vigie/src/system/overview.dart';
+import 'package:vigie/src/system/samplers.dart';
 
 void main() {
   group('History.push', () {
