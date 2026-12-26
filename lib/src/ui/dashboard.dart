@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:commander_ui/tui.dart';
 import 'package:vigie/src/system/services.dart';
 import 'package:vigie/src/ui/components/components.dart';
+import 'package:vigie/src/ui/components/history.dart';
 import 'package:vigie/src/ui/tables.dart';
 
 import '../state.dart';
