@@ -14,10 +14,10 @@ Widget cell(
 );
 
 
-/// Encadre un tableau et rend ses lignes cliquables.
+/// Frames a table and makes its rows clickable.
 ///
-/// Géométrie : bordure (1) + en-tête du tableau (1) + ligne de séparation (1),
-/// donc la première ligne de données est 3 lignes sous le haut du cadre.
+/// Geometry: border (1) + table header (1) + separator line (1),
+/// so the first data row is 3 lines below the top of the frame.
 void frame<T>(
   RenderContext ctx,
   VigieState s,
