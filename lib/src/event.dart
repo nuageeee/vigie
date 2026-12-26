@@ -207,6 +207,11 @@ void _processKeys(VigieState s, String c) {
 void _userKeys(VigieState s, String c) {
   final u = s.selectedUser;
   final adminCount = usableAdminCount(s.users, s.adminGroup);
+
+  final loginFile = readFile('/proc/self/loginuid');
+  final loginUid = parseLoginUid(loginFile);
+  final loginUser = s.users.where((x) => x.uid == loginUid).firstOrNull?.name;
+
   switch (c) {
     case 'a':
       if (!_requireRoot(s)) return;
@@ -241,6 +246,7 @@ void _userKeys(VigieState s, String c) {
         action: action,
         isAdmin: u.groups.contains(s.adminGroup),
         adminCount: adminCount,
+        loginUser: loginUser,
       );
       if (reason != null && !unlock) {
         s.setMessage(
@@ -271,6 +277,7 @@ void _userKeys(VigieState s, String c) {
         action: action,
         isAdmin: isIn,
         adminCount: adminCount,
+        loginUser: loginUser,
       );
       if (reason != null && isIn) {
         s.setMessage(
@@ -298,6 +305,7 @@ void _userKeys(VigieState s, String c) {
         action: action,
         isAdmin: u.groups.contains(s.adminGroup),
         adminCount: adminCount,
+        loginUser: loginUser,
       );
       if (reason != null) {
         s.setMessage(
