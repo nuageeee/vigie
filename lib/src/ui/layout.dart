@@ -1,10 +1,9 @@
 import 'package:commander_ui/tui.dart';
 import 'package:vigie/src/state.dart';
 import 'package:vigie/src/ui/components/formatters.dart';
-import 'package:vigie/src/ui/dashboard.dart';
+import 'package:vigie/src/ui/dashboard/dashboard.dart';
 import 'package:vigie/src/ui/tabs/logs.dart';
 import 'package:vigie/src/ui/prompt.dart';
-import 'package:vigie/src/ui/tables.dart';
 import 'package:vigie/src/ui/tabs/processes.dart';
 import 'package:vigie/src/ui/tabs/services.dart';
 import 'package:vigie/src/ui/tabs/users.dart';

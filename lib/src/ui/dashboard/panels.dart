@@ -5,10 +5,11 @@ import 'dart:math';
 
 import 'package:vigie/src/ui/components/formatters.dart';
 import 'package:vigie/src/ui/components/history.dart';
-import 'package:vigie/src/ui/dashboard.dart';
 
 
 import 'package:vigie/src/state.dart';
+
+const memoryLines = 2;
 
 void _box(RenderContext ctx, Rect area, String title) {
   ctx.draw(Container(border: BorderStyle.single, title: title), area);
