@@ -323,7 +323,11 @@ void _userKeys(VigieState s, String c) {
       _ask(
         s,
         keepHome ? s.t.askDeleteUserKeepHome(u.name, u.home) : s.t.askDeleteUser(u.name, u.home),
-        () => deleteUser(u, removeHome: !keepHome),
+        () async {
+          final result = await deleteUser(u, removeHome: !keepHome);
+          if (result.exitCode == 12) return CmdResult(false, exe: 'userdel', output: s.t.homeNotRemoved(u.name, u.home));
+          return result;
+        },
         keepHome ? s.t.userDeletedKeepHome(u.name, u.home) : s.t.userDeleted(u.name),
       );
   }

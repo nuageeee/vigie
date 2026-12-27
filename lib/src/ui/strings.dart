@@ -160,6 +160,7 @@ class Strings {
   final String Function(String name, String group) adminRevoked;
   final String Function(String name, String group) adminGranted;
   final String Function(String n, String home) userDeletedKeepHome;
+  final String Function(String n, String home) homeNotRemoved;
 
   // --- Refusals --------------------------------------------------------------
   final String Function(RefusalReason r, String verb, String action)
@@ -304,6 +305,7 @@ class Strings {
     required this.dayUnit,
     required this.askDeleteUserKeepHome,
     required this.userDeletedKeepHome,
+    required this.homeNotRemoved,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -478,6 +480,7 @@ final fr = Strings(
   adminGranted: (n, g) => '$n ajouté au groupe $g',
   userDeletedKeepHome: (n, home) =>
       'Utilisateur $n supprimé (dossier $home conservé)',
+  homeNotRemoved: (n, home) => 'Compte $n supprimé, mais pas son dossier $home',
 
   // Refusals
   refusalMessage: ((r, verb, action) => switch (r) {
@@ -663,6 +666,7 @@ final en = Strings(
   adminRevoked: (n, g) => '$n removed from group $g',
   adminGranted: (n, g) => '$n added to group $g',
   userDeletedKeepHome: (n, home) => 'User $n deleted (folder $home kept)',
+  homeNotRemoved: (n, home) => 'Account $n deleted, but not its folder $home',
 
   // Refusals
   refusalMessage: ((r, verb, action) => switch (r) {
