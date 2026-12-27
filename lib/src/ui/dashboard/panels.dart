@@ -6,7 +6,6 @@ import 'dart:math';
 import 'package:vigie/src/ui/components/formatters.dart';
 import 'package:vigie/src/ui/components/history.dart';
 
-
 import 'package:vigie/src/state.dart';
 
 const memoryLines = 2;

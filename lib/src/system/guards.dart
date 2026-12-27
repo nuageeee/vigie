@@ -42,12 +42,13 @@ RefusalReason? checkUserTarget({
   required bool isAdmin,
   required int adminCount,
   String? loginUser,
-}) { 
+}) {
   if (uid == rootUid && UserAction.delete == action) {
     return RefusalReason.rootTarget;
   }
   if (isAdmin && adminCount <= 1) return RefusalReason.lastAdmin;
-  if (env['SUDO_USER'] == user || env['DOAS_USER'] == user || loginUser == user) return RefusalReason.selfTarget;
+  if (env['SUDO_USER'] == user || env['DOAS_USER'] == user || loginUser == user)
+    return RefusalReason.selfTarget;
   return null;
 }
 
@@ -77,5 +78,4 @@ int? parseLoginUid(String text) {
 }
 
 bool hasControlChars(String text) =>
-  text.codeUnits.any((c) => c < 32 || c == 127);
-
+    text.codeUnits.any((c) => c < 32 || c == 127);

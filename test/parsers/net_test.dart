@@ -1,7 +1,6 @@
 import 'package:test/test.dart';
 import 'package:vigie/src/system/network.dart';
 
-
 const catExit = '''
 Inter-|   Receive                                                |  Transmit
  face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed

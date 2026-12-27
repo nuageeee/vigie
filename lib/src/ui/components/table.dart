@@ -1,5 +1,6 @@
 import 'package:commander_ui/tui.dart';
 import 'package:vigie/src/state.dart';
+import 'package:vigie/src/ui/components/formatters.dart';
 
 Widget cell(
   String text,
@@ -7,12 +8,11 @@ Widget cell(
   Style style = Style.none,
   bool highlight = true,
 }) => Text(
-  text,
+  sanitize(text),
   style: highlight && c.isRowActive && c.isFocused
       ? Style(fg: style.fg, bold: true, reverse: true)
       : style,
 );
-
 
 /// Frames a table and makes its rows clickable.
 ///
