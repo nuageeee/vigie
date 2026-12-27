@@ -47,8 +47,11 @@ RefusalReason? checkUserTarget({
     return RefusalReason.rootTarget;
   }
   if (isAdmin && adminCount <= 1) return RefusalReason.lastAdmin;
-  if (env['SUDO_USER'] == user || env['DOAS_USER'] == user || loginUser == user)
+  if (env['SUDO_USER'] == user ||
+      env['DOAS_USER'] == user ||
+      loginUser == user) {
     return RefusalReason.selfTarget;
+  }
   return null;
 }
 
@@ -83,7 +86,7 @@ bool hasControlChars(String text) =>
 bool isUnderHome(String home) {
   final splitHome = home.split('/');
   if (!home.startsWith('/home/')) return false;
-  if(home.length == '/home/'.length) return false;
+  if (home.length == '/home/'.length) return false;
   if (splitHome.contains('..')) return false;
   return true;
 }

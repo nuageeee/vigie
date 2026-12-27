@@ -198,9 +198,17 @@ void _processKeys(VigieState s, String c) {
     );
     return;
   }
-  _ask(s, question, () {
-    final result = killProcess(p, force: force);
-    return result;
+  _ask(s, question, () async {
+    final file = readFile('/proc/${p.pid}/stat');
+    final time = parseStartTime(file);
+    if (time == null || time != p.startTime) {
+      return CmdResult(
+        false,
+        exe: 'kill',
+        output: s.t.processChanged(p.command, p.pid),
+      );
+    }
+    return killProcess(p, force: force);
   }, done);
 }
 
@@ -322,13 +330,23 @@ void _userKeys(VigieState s, String c) {
       final keepHome = !isUnderHome(u.home);
       _ask(
         s,
-        keepHome ? s.t.askDeleteUserKeepHome(u.name, u.home) : s.t.askDeleteUser(u.name, u.home),
+        keepHome
+            ? s.t.askDeleteUserKeepHome(u.name, u.home)
+            : s.t.askDeleteUser(u.name, u.home),
         () async {
           final result = await deleteUser(u, removeHome: !keepHome);
-          if (result.exitCode == 12) return CmdResult(false, exe: 'userdel', output: s.t.homeNotRemoved(u.name, u.home));
+          if (result.exitCode == 12) {
+            return CmdResult(
+              false,
+              exe: 'userdel',
+              output: s.t.homeNotRemoved(u.name, u.home),
+            );
+          }
           return result;
         },
-        keepHome ? s.t.userDeletedKeepHome(u.name, u.home) : s.t.userDeleted(u.name),
+        keepHome
+            ? s.t.userDeletedKeepHome(u.name, u.home)
+            : s.t.userDeleted(u.name),
       );
   }
 }

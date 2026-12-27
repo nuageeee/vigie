@@ -161,6 +161,7 @@ class Strings {
   final String Function(String name, String group) adminGranted;
   final String Function(String n, String home) userDeletedKeepHome;
   final String Function(String n, String home) homeNotRemoved;
+  final String Function(String cmd, int pid) processChanged;
 
   // --- Refusals --------------------------------------------------------------
   final String Function(RefusalReason r, String verb, String action)
@@ -306,6 +307,7 @@ class Strings {
     required this.askDeleteUserKeepHome,
     required this.userDeletedKeepHome,
     required this.homeNotRemoved,
+    required this.processChanged,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -481,6 +483,7 @@ final fr = Strings(
   userDeletedKeepHome: (n, home) =>
       'Utilisateur $n supprimé (dossier $home conservé)',
   homeNotRemoved: (n, home) => 'Compte $n supprimé, mais pas son dossier $home',
+  processChanged: (cmd, pid) => "$cmd ($pid) n'existe plus : rien n'a été tué",
 
   // Refusals
   refusalMessage: ((r, verb, action) => switch (r) {
@@ -667,6 +670,8 @@ final en = Strings(
   adminGranted: (n, g) => '$n added to group $g',
   userDeletedKeepHome: (n, home) => 'User $n deleted (folder $home kept)',
   homeNotRemoved: (n, home) => 'Account $n deleted, but not its folder $home',
+  processChanged: (cmd, pid) =>
+      '$cmd ($pid) no longer exists: nothing was killed',
 
   // Refusals
   refusalMessage: ((r, verb, action) => switch (r) {

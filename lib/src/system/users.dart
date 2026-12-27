@@ -81,8 +81,10 @@ Future<CmdResult> addUser(String name) =>
     run('useradd', ['-m', '-s', '/bin/bash', '--', name]);
 
 Future<CmdResult> deleteUser(SysUser u, {required bool removeHome}) {
-  return removeHome ? run('userdel', ['-r', '--', u.name]) : run('userdel', ['--', u.name]);
-} 
+  return removeHome
+      ? run('userdel', ['-r', '--', u.name])
+      : run('userdel', ['--', u.name]);
+}
 
 Future<CmdResult> setPassword(SysUser u, String password) =>
     run('chpasswd', [], stdinData: '${u.name}:$password\n');
