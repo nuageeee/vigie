@@ -29,8 +29,10 @@ class TextPrompt {
   final String? Function(String value)? validate;
   final Future<CmdResult> Function(String value) onSubmit;
   final String Function(String value) done;
+  final String? confirmLabel;
   String value = '';
   String? error;
+  String? first;
 
   TextPrompt({
     required this.title,
@@ -39,6 +41,7 @@ class TextPrompt {
     required this.done,
     this.obscure = false,
     this.validate,
+    this.confirmLabel,
   });
 }
 

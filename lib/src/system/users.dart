@@ -78,21 +78,25 @@ Future<List<SysUser>> loadUsers() async {
 }
 
 Future<CmdResult> addUser(String name) =>
-    run('useradd', ['-m', '-s', '/bin/bash', name]);
+    run('useradd', ['-m', '-s', '/bin/bash', '--', name]);
 
-Future<CmdResult> deleteUser(SysUser u) => run('userdel', ['-r', u.name]);
+Future<CmdResult> deleteUser(SysUser u, {required bool removeHome}) {
+  return removeHome
+      ? run('userdel', ['-r', '--', u.name])
+      : run('userdel', ['--', u.name]);
+}
 
 Future<CmdResult> setPassword(SysUser u, String password) =>
     run('chpasswd', [], stdinData: '${u.name}:$password\n');
 
 Future<CmdResult> toggleLock(SysUser u) => u.state == AccountState.locked
-    ? run('usermod', ['-U', '-e', '', u.name])
-    : run('usermod', ['-L', '-e', '1', u.name]);
+    ? run('usermod', ['-U', '-e', '', '--', u.name])
+    : run('usermod', ['-L', '-e', '1', '--', u.name]);
 
 Future<CmdResult> toggleAdmin(SysUser u, String adminGroup) =>
     u.groups.contains(adminGroup)
-    ? run('gpasswd', ['-d', u.name, adminGroup])
-    : run('gpasswd', ['-a', u.name, adminGroup]);
+    ? run('gpasswd', ['-d', u.name, '--', adminGroup])
+    : run('gpasswd', ['-a', u.name, '--', adminGroup]);
 
 const _noPassword = {'!', '!!', '*', ''};
 

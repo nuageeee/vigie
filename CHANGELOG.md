@@ -1,5 +1,30 @@
 # Changelog
 
+## [Unreleased]
+
+### Security
+- The "not on yourself" guard now recognises you after `su -` and `doas`, not only `sudo`: Vigie checks `SUDO_USER`, `DOAS_USER` and the login UID kept by the kernel (`/proc/self/loginuid`), which `su` and `sudo` do not change.
+- New passwords containing invisible control characters (newline, tab, escape...) are refused: `chpasswd` reads one account per line, so a newline could have changed another account's password.
+- Changing a password now asks for it twice; if both entries differ, you start over.
+- User and service names are now passed to `useradd`, `userdel`, `usermod`, `gpasswd` and `systemctl` after `--`, so a name can never be read as an option.
+- Process names and log lines are now shown with control characters replaced by `?`: a process could otherwise send escape sequences to your terminal.
+- Deleting a user whose home folder is outside `/home` (a service account in `/var/www`, for example) now keeps that folder. If `userdel` deletes the account but not its home, Vigie now says so instead of reporting a failure.
+- Before killing a process, Vigie checks that it is still the same one (same start time): a new process reusing the PID is never killed.
+- Release files now come with a GitHub attestation, and the installation guide shows how to verify the checksum and the attestation.
+
+### Changed
+- Internal code reorganised: one file per topic in `lib/src/system/` (CPU, memory, disks, network, samplers) and one file per tab in `lib/src/ui/tabs/`. Nothing changes when running Vigie.
+
+### Fixed  
+- In the action bar, clicking the Log button now opens the service log: it still sent the old `J` key.
+- Without `sudo`, an empty Logs tab now explains that system logs need `sudo vigie`, instead of just saying the log is empty.
+
+### Tests
+- `parseLoginUid` (4 cases), self-target detection through `doas` and the login UID (4 cases), `hasControlChars` (6 cases), `sanitize` (6 cases), `isUnderHome` (8 cases), `parseStartTime` (4 cases).
+
+### Docs
+- New Security section in the README.
+
 ## [0.13.1] - 2026-12-20
 
 ### Changed

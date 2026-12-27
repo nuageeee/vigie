@@ -12,8 +12,17 @@ class Proc {
   final double mem;
   final int rssKb;
   final String command;
+  final int? startTime;
 
-  const Proc(this.pid, this.user, this.cpu, this.mem, this.rssKb, this.command);
+  const Proc(
+    this.pid,
+    this.user,
+    this.cpu,
+    this.mem,
+    this.rssKb,
+    this.command,
+    this.startTime,
+  );
 }
 
 class ProcSampler {
@@ -62,6 +71,7 @@ class ProcSampler {
           memTotalKb == 0 ? 0 : rssKb * 100 / memTotalKb,
           rssKb,
           name!,
+          parseStartTime(stat),
         ),
       );
     }
@@ -152,4 +162,14 @@ List<int> readAncestorPids() {
     }
   }
   return parents;
+}
+
+int? parseStartTime(String stat) {
+  final end = stat.lastIndexOf(')');
+  if (end == -1) return null;
+
+  final after = stat.substring(end + 1);
+  final pieces = after.trim().split(' ');
+  if (pieces.length < 20) return null;
+  return int.tryParse(pieces[19]);
 }

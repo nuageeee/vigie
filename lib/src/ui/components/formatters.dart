@@ -56,7 +56,15 @@ String formatLogLine(LogEntry e) {
 
   final prog = e.program.isEmpty ? '' : '${e.program}: ';
 
-  return '$time'
-      ' '
-      '$prog${e.message}';
+  return sanitize(
+    '$time'
+    ' '
+    '$prog${e.message}',
+  );
 }
+
+String sanitize(String text) => String.fromCharCodes(
+  text.codeUnits.map(
+    (c) => (c >= 128 && c <= 159) || (c < 32) || (c == 127) ? 63 : c,
+  ),
+);

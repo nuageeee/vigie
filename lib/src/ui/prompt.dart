@@ -12,8 +12,10 @@ void renderPrompt(RenderContext ctx, TextPrompt p, Rect area) {
   );
 
   final shown = p.obscure ? '•' * p.value.length : p.value;
+  final label = p.first != null ? (p.confirmLabel ?? p.label) : p.label;
+
   final text = StringBuffer()
-    ..writeln('${p.label} :')
+    ..writeln(label)
     ..writeln('> $shown');
 
   ctx.draw(

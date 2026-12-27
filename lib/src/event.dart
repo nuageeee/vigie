@@ -198,15 +198,28 @@ void _processKeys(VigieState s, String c) {
     );
     return;
   }
-  _ask(s, question, () {
-    final result = killProcess(p, force: force);
-    return result;
+  _ask(s, question, () async {
+    final file = readFile('/proc/${p.pid}/stat');
+    final time = parseStartTime(file);
+    if (time == null || time != p.startTime) {
+      return CmdResult(
+        false,
+        exe: 'kill',
+        output: s.t.processChanged(p.command, p.pid),
+      );
+    }
+    return killProcess(p, force: force);
   }, done);
 }
 
 void _userKeys(VigieState s, String c) {
   final u = s.selectedUser;
   final adminCount = usableAdminCount(s.users, s.adminGroup);
+
+  final loginFile = readFile('/proc/self/loginuid');
+  final loginUid = parseLoginUid(loginFile);
+  final loginUser = s.users.where((x) => x.uid == loginUid).firstOrNull?.name;
+
   switch (c) {
     case 'a':
       if (!_requireRoot(s)) return;
@@ -223,7 +236,12 @@ void _userKeys(VigieState s, String c) {
         title: s.t.passwordTitle(u.name),
         label: s.t.passwordLabel,
         obscure: true,
-        validate: (v) => v.length >= 8 ? null : s.t.passwordRule,
+        validate: (v) {
+          if (v.length < 8) return s.t.passwordRule;
+          if (hasControlChars(v)) return s.t.passwordControlChars;
+          return null;
+        },
+        confirmLabel: s.t.passwordConfirmLabel,
         onSubmit: (v) => setPassword(u, v),
         done: (_) => s.t.passwordChanged(u.name),
       );
@@ -241,6 +259,7 @@ void _userKeys(VigieState s, String c) {
         action: action,
         isAdmin: u.groups.contains(s.adminGroup),
         adminCount: adminCount,
+        loginUser: loginUser,
       );
       if (reason != null && !unlock) {
         s.setMessage(
@@ -271,6 +290,7 @@ void _userKeys(VigieState s, String c) {
         action: action,
         isAdmin: isIn,
         adminCount: adminCount,
+        loginUser: loginUser,
       );
       if (reason != null && isIn) {
         s.setMessage(
@@ -298,6 +318,7 @@ void _userKeys(VigieState s, String c) {
         action: action,
         isAdmin: u.groups.contains(s.adminGroup),
         adminCount: adminCount,
+        loginUser: loginUser,
       );
       if (reason != null) {
         s.setMessage(
@@ -306,11 +327,26 @@ void _userKeys(VigieState s, String c) {
         );
         return;
       }
+      final keepHome = !isUnderHome(u.home);
       _ask(
         s,
-        s.t.askDeleteUser(u.name, u.home),
-        () => deleteUser(u),
-        s.t.userDeleted(u.name),
+        keepHome
+            ? s.t.askDeleteUserKeepHome(u.name, u.home)
+            : s.t.askDeleteUser(u.name, u.home),
+        () async {
+          final result = await deleteUser(u, removeHome: !keepHome);
+          if (result.exitCode == 12) {
+            return CmdResult(
+              false,
+              exe: 'userdel',
+              output: s.t.homeNotRemoved(u.name, u.home),
+            );
+          }
+          return result;
+        },
+        keepHome
+            ? s.t.userDeletedKeepHome(u.name, u.home)
+            : s.t.userDeleted(u.name),
       );
   }
 }
@@ -337,6 +373,17 @@ Future<void> _handlePrompt(VigieState s, TextPrompt p, KeyEvent e) async {
     final err = p.validate?.call(p.value);
     if (err != null) {
       p.error = err;
+      return;
+    }
+    if (p.confirmLabel != null && p.first == null) {
+      p.first = p.value;
+      p.value = '';
+      return;
+    }
+    if (p.confirmLabel != null && p.first != null && p.first != p.value) {
+      p.error = s.t.passwordMismatch;
+      p.first = null;
+      p.value = '';
       return;
     }
     s.prompt = null;

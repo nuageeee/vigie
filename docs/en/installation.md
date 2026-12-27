@@ -41,12 +41,26 @@ The repository is signed with GPG: `apt` refuses packages that were not signed w
 
 ## Any distribution (prebuilt binary)
 
+Two binaries are published with each release: `vigie-linux-x64` (**x86_64**) and `vigie-linux-arm64` (**ARM 64-bit**, for example a Raspberry Pi 4 or 5 with a 64-bit system). Both target Linux with glibc (Debian, Ubuntu, Arch, Fedora…).
+
 ```bash
-curl -L -o vigie https://github.com/nuageeee/vigie/releases/latest/download/vigie-linux-x64
-sudo install -m 755 vigie /usr/local/bin/vigie
+curl -LO https://github.com/nuageeee/vigie/releases/latest/download/vigie-linux-x64
+curl -LO https://github.com/nuageeee/vigie/releases/latest/download/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+sudo install -m 755 vigie-linux-x64 /usr/local/bin/vigie
 ```
 
-The binary targets **x86_64** Linux with glibc (Debian, Ubuntu, Arch, Fedora…).
+`sha256sum` must print `vigie-linux-x64: OK`. If it does not, do not install the file.
+
+### Check where the binary comes from (optional)
+
+The checksum proves the file was not damaged, not who built it. Each release file also comes with a **GitHub attestation**: a signed proof that it was built by the Release workflow of this repository, on GitHub's servers. With the [GitHub CLI](https://cli.github.com/):
+
+```bash
+gh attestation verify vigie-linux-x64 --repo nuageeee/vigie
+```
+
+The command must end with a success message naming `nuageeee/vigie`. Attestations exist from version 0.14.0 onward.
 
 ## Build from source
 

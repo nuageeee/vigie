@@ -87,7 +87,7 @@ Future<List<Service>> loadServices() async {
 }
 
 Future<CmdResult> serviceAction(String verb, Service s) =>
-    run('systemctl', [verb, s.name]);
+    run('systemctl', [verb, '--', s.name]);
 
 enum ServiceManager { systemd, none }
 
