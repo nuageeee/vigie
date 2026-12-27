@@ -32,20 +32,29 @@ One binary, no agent, no web server, no open port. Available in **English and Fr
 
 ## Features
 
-- 📊 **Dashboard**: CPU per core, disks, memory and swap, live network rates with history graphs, failed services
+- 📊 **Dashboard**: CPU per core with temperature, disks with read / write activity, memory and swap, live network rates with history graphs, top processes, failed services
 - 👤 **Users**: create, change password, lock / unlock, grant / revoke admin rights, delete
 - ⚙️ **Processes**: sorted by live CPU usage, graceful or forced stop
-- 🔧 **Services**: start, stop, restart, enable / disable at boot
-- 🖱️ **Everywhere**: mouse support, built-in terminal (`!`), keyboard shortcuts
+- 🔧 **Services**: start, stop, restart, enable / disable at boot, open a service's log
+- 📜 **Logs**: the systemd journal (kernel or a single service), coloured by severity
+- 🖱️ **Everywhere**: side menu, mouse support, built-in terminal (`!`), keyboard shortcuts
 
 ## Safe by design
 
 Vigie can change your system, so it is built to be careful:
 
 - **Read-only by default**: without `sudo`, Vigie only shows information, every action is disabled.
-- **Confirmation before every change**: nothing happens on a single keypress.
+- **Confirmation before every change**: nothing happens on a single keypress. Stopping SSH, the network or the firewall asks you to type the service name.
+- **Guardrails**: Vigie refuses to lock or delete your own account (after `sudo`, `doas` or `su -`), root or the last admin, to kill itself, PID 1 or your own session, and never deletes a home folder outside `/home`.
 - **Nothing exposed**: no daemon, no network port, it runs only while you use it.
 - **Open source**: every command Vigie runs is in the code ([MIT license](LICENSE)).
+
+## Security
+
+- **`sudo vigie` is full root access.** The built-in terminal (`!`) opens a root shell, and Vigie can grant admin rights. Treat it like `sudo -i`.
+- **Never put Vigie in a restricted sudoers rule** (for example `bob ALL=(root) /usr/bin/vigie` to give someone limited rights): it would give them full root.
+- **Check what you install**: the APT repository is signed with GPG, and every release binary comes with a SHA-256 checksum and a GitHub attestation (see [Installation](docs/en/installation.md)).
+- **Found a vulnerability?** Please report it privately through a [security advisory](https://github.com/nuageeee/vigie/security/advisories/new), not in a public issue.
 
 ## Quick start
 
@@ -82,7 +91,7 @@ Vigie is a young project, and real-world feedback is what helps it most.
 - 🐛 **Found a bug?** Open an [issue](https://github.com/nuageeee/vigie/issues), with your distribution, your Vigie version and your terminal.
 - ⭐ **Like it?** A star helps other people find the project.
 
-**Coming next:** ARM builds (Raspberry Pi), an AUR package, disk activity and temperatures on the dashboard.
+**Coming next:** ZFS and LVM-thin pools on the dashboard, live log following, an AUR package.
 
 ## Support
 
