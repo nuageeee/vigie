@@ -122,6 +122,7 @@ class Strings {
   final String passwordRule;
   final String passwordControlChars;
   final String passwordMismatch;
+  final String Function(String n, String home) askDeleteUserKeepHome;
 
   // --- Confirmations ---------------------------------------------------------
   final String yesKey;
@@ -158,6 +159,7 @@ class Strings {
   final String Function(String name) userLocked;
   final String Function(String name, String group) adminRevoked;
   final String Function(String name, String group) adminGranted;
+  final String Function(String n, String home) userDeletedKeepHome;
 
   // --- Refusals --------------------------------------------------------------
   final String Function(RefusalReason r, String verb, String action)
@@ -300,6 +302,8 @@ class Strings {
     required this.stateUnchanged,
     required this.byteUnits,
     required this.dayUnit,
+    required this.askDeleteUserKeepHome,
+    required this.userDeletedKeepHome,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -433,6 +437,8 @@ final fr = Strings(
   passwordRule: '8 caractères minimum',
   passwordControlChars: 'Caractères invisibles interdits',
   passwordMismatch: 'Les mots de passe ne correspondent pas',
+  askDeleteUserKeepHome: (n, home) =>
+      'SUPPRIMER $n ? Son dossier $home est hors de /home : il sera conservé',
 
   // Confirmations
   yesKey: 'o',
@@ -470,6 +476,8 @@ final fr = Strings(
   userLocked: (n) => '$n verrouillé',
   adminRevoked: (n, g) => '$n retiré du groupe $g',
   adminGranted: (n, g) => '$n ajouté au groupe $g',
+  userDeletedKeepHome: (n, home) =>
+      'Utilisateur $n supprimé (dossier $home conservé)',
 
   // Refusals
   refusalMessage: ((r, verb, action) => switch (r) {
@@ -616,6 +624,8 @@ final en = Strings(
   passwordRule: '8 characters minimum',
   passwordControlChars: 'Invisible characters are not allowed',
   passwordMismatch: 'Passwords do not match',
+  askDeleteUserKeepHome: (n, home) =>
+      'DELETE $n? Their folder $home is outside /home: it will be kept',
 
   // Confirmations
   yesKey: 'y',
@@ -652,6 +662,7 @@ final en = Strings(
   userLocked: (n) => '$n locked',
   adminRevoked: (n, g) => '$n removed from group $g',
   adminGranted: (n, g) => '$n added to group $g',
+  userDeletedKeepHome: (n, home) => 'User $n deleted (folder $home kept)',
 
   // Refusals
   refusalMessage: ((r, verb, action) => switch (r) {

@@ -79,3 +79,11 @@ int? parseLoginUid(String text) {
 
 bool hasControlChars(String text) =>
     text.codeUnits.any((c) => c < 32 || c == 127);
+
+bool isUnderHome(String home) {
+  final splitHome = home.split('/');
+  if (!home.startsWith('/home/')) return false;
+  if(home.length == '/home/'.length) return false;
+  if (splitHome.contains('..')) return false;
+  return true;
+}

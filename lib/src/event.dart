@@ -319,11 +319,12 @@ void _userKeys(VigieState s, String c) {
         );
         return;
       }
+      final keepHome = !isUnderHome(u.home);
       _ask(
         s,
-        s.t.askDeleteUser(u.name, u.home),
-        () => deleteUser(u),
-        s.t.userDeleted(u.name),
+        keepHome ? s.t.askDeleteUserKeepHome(u.name, u.home) : s.t.askDeleteUser(u.name, u.home),
+        () => deleteUser(u, removeHome: !keepHome),
+        keepHome ? s.t.userDeletedKeepHome(u.name, u.home) : s.t.userDeleted(u.name),
       );
   }
 }
