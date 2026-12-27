@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.14.0] - 2026-12-27
 
 ### Security
 - The "not on yourself" guard now recognises you after `su -` and `doas`, not only `sudo`: Vigie checks `SUDO_USER`, `DOAS_USER` and the login UID kept by the kernel (`/proc/self/loginuid`), which `su` and `sudo` do not change.
