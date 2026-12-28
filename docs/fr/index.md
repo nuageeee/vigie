@@ -1,7 +1,9 @@
 # Documentation de Vigie
 
 
-Vigie gère un serveur Linux depuis une seule fenêtre de terminal : tableau de bord, utilisateurs, processus et services systemd.
+Vigie gère un serveur Linux depuis une seule fenêtre de terminal : tableau de bord, utilisateurs, processus, services systemd et journaux.
+
+![Le tableau de bord de Vigie](../screen.png)
 
 | Page | Contenu |
 |---|---|

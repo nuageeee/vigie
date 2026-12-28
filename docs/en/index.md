@@ -1,7 +1,9 @@
 # Vigie documentation
 
 
-Vigie manages a Linux server from a single terminal window: dashboard, users, processes and systemd services.
+Vigie manages a Linux server from a single terminal window: dashboard, users, processes, systemd services and logs.
+
+![The Vigie dashboard](../screen.png)
 
 | Page | Contents |
 |---|---|
