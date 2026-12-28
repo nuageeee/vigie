@@ -37,6 +37,46 @@ List<Disk> parseDisks(String text) {
   return disks;
 }
 
+List<Disk> parseThinPools(String text) {
+  final disks = <Disk>[];
+
+  for (final line in text.split('\n')) {
+    final cols = line.trim().split(RegExp(r'\s+'));
+    if (cols.length < 4) continue;
+
+    final bytes = int.tryParse(cols[2]);
+    final pct = double.tryParse(cols[3].replaceAll(',', '.'));
+    if (bytes == null || pct == null) continue;
+    final sizeKb = bytes ~/ 1024;
+
+    final usedSpace = (sizeKb * pct / 100).round();
+    final freeSpace = sizeKb - usedSpace;
+
+    disks.add(Disk('${cols[0]}/${cols[1]}', usedSpace, freeSpace));
+  }
+
+  return disks;
+}
+
+List<Disk> parseZfsPools(String text) {
+  final disks = <Disk>[];
+  
+  for (final line in text.split('\n')) {
+    final cols = line.trim().split(RegExp(r'\s+'));
+    if (cols.length < 3) continue;
+
+    final usedBytes = int.tryParse(cols[1]);
+    final freeBytes = int.tryParse(cols[2]);
+    if (usedBytes == null || freeBytes == null) continue;
+
+    final usedKb = usedBytes ~/ 1024;
+    final freeKb = freeBytes ~/ 1024;
+
+    disks.add(Disk(cols[0], usedKb, freeKb));
+  }
+  return disks;
+}
+
 (int, int) parseDiskStats(String text) {
   int read = 0;
   int write = 0;
@@ -54,7 +94,7 @@ List<Disk> parseDisks(String text) {
 }
 
 Future<List<Disk>> getDisks() async {
-  final diskList = await capture('df', [
+  final dfOutput = await capture('df', [
     '-P',
     '-k',
     '-x',
@@ -67,5 +107,25 @@ Future<List<Disk>> getDisks() async {
     'squashfs',
   ]);
 
-  return parseDisks(diskList);
+  final lvsOutput = await capture('lvs', [
+    '--noheadings',
+    '--units',
+    'b',
+    '--nosuffix',
+    '-o',
+    'vg_name,lv_name,lv_size,data_percent',
+    '-S',
+    'lv_attr=~^t',
+  ]);
+
+  final zfsOutput = await capture('zfs', ['list', '-Hp', '-o', 'name,used,avail', '-d', '0']);
+
+
+  final lvsFinalList = parseThinPools(lvsOutput);
+  final dfFinalList  = parseDisks(dfOutput);
+  final zfsFinalList = parseZfsPools(zfsOutput);
+
+  final all =  [...dfFinalList, ...lvsFinalList, ...zfsFinalList];
+
+  return all;
 }
