@@ -58,6 +58,25 @@ List<Disk> parseThinPools(String text) {
   return disks;
 }
 
+List<Disk> parseZfsPools(String text) {
+  final disks = <Disk>[];
+  
+  for (final line in text.split('\n')) {
+    final cols = line.trim().split(RegExp(r'\s+'));
+    if (cols.length < 3) continue;
+
+    final usedBytes = int.tryParse(cols[1]);
+    final freeBytes = int.tryParse(cols[2]);
+    if (usedBytes == null || freeBytes == null) continue;
+
+    final usedKb = usedBytes ~/ 1024;
+    final freeKb = freeBytes ~/ 1024;
+
+    disks.add(Disk(cols[0], usedKb, freeKb));
+  }
+  return disks;
+}
+
 (int, int) parseDiskStats(String text) {
   int read = 0;
   int write = 0;
@@ -87,6 +106,7 @@ Future<List<Disk>> getDisks() async {
     '-x',
     'squashfs',
   ]);
+
   final lvsOutput = await capture('lvs', [
     '--noheadings',
     '--units',
@@ -98,10 +118,14 @@ Future<List<Disk>> getDisks() async {
     'lv_attr=~^t',
   ]);
 
+  final zfsOutput = await capture('zfs', ['list', '-Hp', '-o', 'name,used,avail', '-d', '0']);
+
+
   final lvsFinalList = parseThinPools(lvsOutput);
   final dfFinalList  = parseDisks(dfOutput);
+  final zfsFinalList = parseZfsPools(zfsOutput);
 
-  final all =  [...dfFinalList, ...lvsFinalList];
+  final all =  [...dfFinalList, ...lvsFinalList, ...zfsFinalList];
 
   return all;
 }
