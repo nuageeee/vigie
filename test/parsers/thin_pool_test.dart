@@ -32,5 +32,10 @@ void main() {
     test('returns nothing for empty output', () {
       expect(parseThinPools(''), isEmpty);
     });
+    test('reads a percentage with a decimal comma', () {
+      final pools = parseThinPools('  pve data 852878163968 54,85\n');
+      expect(pools, hasLength(1));
+      expect(pools[0].usage, 456839524);
+    });
   });
 }

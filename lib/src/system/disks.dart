@@ -45,7 +45,7 @@ List<Disk> parseThinPools(String text) {
     if (cols.length < 4) continue;
 
     final bytes = int.tryParse(cols[2]);
-    final pct = double.tryParse(cols[3]);
+    final pct = double.tryParse(cols[3].replaceAll(',', '.'));
     if (bytes == null || pct == null) continue;
     final sizeKb = bytes ~/ 1024;
 
