@@ -37,6 +37,27 @@ List<Disk> parseDisks(String text) {
   return disks;
 }
 
+List<Disk> parseThinPools(String text) {
+  final disks = <Disk>[];
+
+  for (final line in text.split('\n')) {
+    final cols = line.trim().split(RegExp(r'\s+'));
+    if (cols.length < 4) continue;
+
+    final bytes = int.tryParse(cols[2]);
+    final pct = double.tryParse(cols[3]);
+    if (bytes == null || pct == null) continue;
+    final sizeKb = bytes ~/ 1024;
+
+    final usedSpace = (sizeKb * pct / 100).round();
+    final freeSpace = sizeKb - usedSpace;
+
+    disks.add(Disk('${cols[0]}/${cols[1]}', usedSpace, freeSpace));
+  }
+
+  return disks;
+}
+
 (int, int) parseDiskStats(String text) {
   int read = 0;
   int write = 0;
@@ -54,7 +75,7 @@ List<Disk> parseDisks(String text) {
 }
 
 Future<List<Disk>> getDisks() async {
-  final diskList = await capture('df', [
+  final dfOutput = await capture('df', [
     '-P',
     '-k',
     '-x',
@@ -66,6 +87,21 @@ Future<List<Disk>> getDisks() async {
     '-x',
     'squashfs',
   ]);
+  final lvsOutput = await capture('lvs', [
+    '--noheadings',
+    '--units',
+    'b',
+    '--nosuffix',
+    '-o',
+    'vg_name,lv_name,lv_size,data_percent',
+    '-S',
+    'lv_attr=~^t',
+  ]);
 
-  return parseDisks(diskList);
+  final lvsFinalList = parseThinPools(lvsOutput);
+  final dfFinalList  = parseDisks(dfOutput);
+
+  final all =  [...dfFinalList, ...lvsFinalList];
+
+  return all;
 }
