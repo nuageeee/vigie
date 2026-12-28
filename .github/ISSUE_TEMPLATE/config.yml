@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea to discuss
+    url: https://github.com/nuageeee/vigie/discussions
+    about: Ask a question or share how you use Vigie.
+  - name: Security vulnerability
+    url: https://github.com/nuageeee/vigie/security/advisories/new
+    about: Please report security issues privately, not in a public issue.
