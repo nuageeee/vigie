@@ -4,9 +4,6 @@ version: 0.15.0
 repository: https://github.com/nuageeee/vigie
 documentation: https://nuageeee.github.io/vigie/
 issue_tracker: https://github.com/nuageeee/vigie/issues
-screenshots:
-  - description: The Vigie dashboard
-    path: docs/screen.png
 
 topics:
   - tui
