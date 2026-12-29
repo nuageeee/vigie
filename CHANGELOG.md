@@ -4,6 +4,7 @@
 
 ### Added
 - ZFS pools and LVM thin pools now appear in the Disks panel (Proxmox and similar setups). ZFS pools show the usable space reported by `zfs list`, after redundancy, not the raw size of the disks.
+- `vigie --help` (or `-h`) lists the options, and `vigie --version` shows the version. Both work without starting the interface.
 
 ### Fixed
 - On ZFS systems, the Disks panel could miss every pool: their datasets are not `/dev/` devices, so they were filtered out since 0.8.0.

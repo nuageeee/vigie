@@ -19,6 +19,9 @@ Sans les droits root, Vigie démarre en **mode lecture seule** : tout est visibl
 |---|---|
 | `--no-mouse` | Désactive la souris (utile dans tmux sans `mouse on`, ou pour sélectionner du texte) |
 | `--lang fr\|en` | Langue de l'interface. Par défaut, celle du système (`LANG`) : français si elle commence par `fr`, sinon anglais |
+| `--section N` | Onglet de départ (1 Aperçu … 5 Journaux) |
+| `-h`, `--help` | Affiche l'aide et quitte |
+| `--version` | Affiche la version et quitte |
 
 > 💡 En SSH, la langue est celle du **serveur**, pas celle de votre ordinateur. Beaucoup de serveurs sont en `C.UTF-8` ou `en_US` : utilisez `--lang` pour choisir.
 
