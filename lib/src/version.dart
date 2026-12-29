@@ -1,1 +1,1 @@
-const vigieVersion = '0.14.0';
+const vigieVersion = '0.15.0';

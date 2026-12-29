@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.15.0] - 2026-12-29
 
 ### Added
 - ZFS pools and LVM thin pools now appear in the Disks panel (Proxmox and similar setups). ZFS pools show the usable space reported by `zfs list`, after redundancy, not the raw size of the disks.
