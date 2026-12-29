@@ -9,6 +9,7 @@ import 'package:vigie/src/ui/layout.dart' show render;
 import 'package:vigie/src/ui/strings.dart';
 import 'package:vigie/src/system/shell.dart';
 import 'package:vigie/src/system/users.dart';
+import 'package:vigie/src/version.dart';
 
 String? _optionValue(List<String> args, String name) {
   final i = args.indexOf(name);
@@ -30,6 +31,14 @@ Future<void> runVigie(List<String> args) async {
   final mouse = !args.contains('--no-mouse');
   final lang = langCode(_optionValue(args, '--lang') ?? Platform.localeName);
   final t = stringsFor(lang);
+
+  if (args.contains('--version')) {
+    stdout.writeln('vigie $vigieVersion');
+    exit(0);
+  } else if (args.contains('--help') || args.contains('-h')) {
+    stdout.writeln(t.helpText(vigieVersion));
+    exit(0);
+  }
 
   if (Platform.environment['VIGIE_SESSION'] == null &&
       !args.contains('--no-session')) {
