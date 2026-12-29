@@ -19,6 +19,9 @@ Without root privileges, Vigie starts in **read-only mode**: everything is visib
 |---|---|
 | `--no-mouse` | Disables the mouse (useful in tmux without `mouse on`, or to select text) |
 | `--lang fr\|en` | Interface language. Defaults to the system language (`LANG`): French if it starts with `fr`, English otherwise |
+| `--section N` | Starting tab (1 Dashboard … 5 Logs) |
+| `-h`, `--help` | Shows the help and exits |
+| `--version` | Shows the version and exits |
 
 > 💡 Over SSH, the language is the **server's**, not your computer's. Many servers use `C.UTF-8` or `en_US`: use `--lang` to choose.
 

@@ -23,6 +23,7 @@ class Strings {
   final String loading;
   final String Function(String exe, int code) cmdFailed;
   final String Function(String exe, Object error) cmdLaunchError;
+  final String Function(String version) helpText;
 
   // --- Navigation ------------------------------------------------------------
   final String navigation;
@@ -308,6 +309,7 @@ class Strings {
     required this.userDeletedKeepHome,
     required this.homeNotRemoved,
     required this.processChanged,
+    required this.helpText,
   });
 
   String sectionLabel(Section section) => switch (section) {
@@ -340,6 +342,22 @@ final fr = Strings(
   loading: ' Chargement...',
   cmdFailed: (exe, code) => '$exe a échoué (code : $code)',
   cmdLaunchError: (exe, e) => 'Impossible de lancer $exe : ${errorObject(e)}',
+  helpText: (version) =>
+      '''Vigie $version : gérer un serveur Linux depuis une seule fenêtre de terminal.
+
+Utilisation : vigie [options]
+              sudo vigie [options]   (pour agir sur le système)
+
+Options :
+  --lang fr|en     Langue de l'interface (par défaut : celle du système)
+  --section N      Onglet de départ (1 Aperçu, 2 Utilisateurs, 3 Processus, 4 Services, 5 Journaux)
+  --no-mouse       Désactive la souris
+  --no-session     Sans superviseur de session (le terminal intégré ! est alors indisponible)
+  -h, --help       Affiche cette aide
+  --version        Affiche la version
+
+Documentation : https://nuageeee.github.io/vigie/
+''',
 
   // Navigation
   navigation: 'Navigation',
@@ -530,6 +548,23 @@ final en = Strings(
   loading: ' Loading...',
   cmdFailed: (exe, code) => '$exe failed (code: $code)',
   cmdLaunchError: (exe, e) => 'Could not launch $exe: ${errorObject(e)}',
+  helpText: (version) =>
+      '''
+Vigie $version: manage a Linux server from a single terminal window.
+
+Usage: vigie [options]
+       sudo vigie [options]   (to act on the system)
+
+Options:
+  --lang fr|en     Interface language (default: the system language)
+  --section N      Starting tab (1 Dashboard, 2 Users, 3 Processes, 4 Services, 5 Logs)
+  --no-mouse       Disables the mouse
+  --no-session     No session supervisor (the built-in terminal ! is then unavailable)
+  -h, --help       Shows this help
+  --version        Shows the version
+
+Documentation: https://nuageeee.github.io/vigie/
+''',
 
   // Navigation
   navigation: 'Navigation',
