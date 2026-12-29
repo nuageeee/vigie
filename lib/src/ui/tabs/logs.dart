@@ -27,7 +27,9 @@ void renderLogs(RenderContext ctx, VigieState s, Rect area) {
     return;
   }
   if (view.entries.isEmpty) {
-    return s.isRoot ? ctx.draw(Text(s.t.logsEmpty), inner) : ctx.draw(Text(s.t.logsEmptyReadOnly), inner);
+    return s.isRoot
+        ? ctx.draw(Text(s.t.logsEmpty), inner)
+        : ctx.draw(Text(s.t.logsEmptyReadOnly), inner);
   }
 
   final maxScroll = max(0, view.entries.length - inner.height);

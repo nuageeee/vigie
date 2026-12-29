@@ -60,7 +60,7 @@ List<Disk> parseThinPools(String text) {
 
 List<Disk> parseZfsPools(String text) {
   final disks = <Disk>[];
-  
+
   for (final line in text.split('\n')) {
     final cols = line.trim().split(RegExp(r'\s+'));
     if (cols.length < 3) continue;
@@ -118,14 +118,20 @@ Future<List<Disk>> getDisks() async {
     'lv_attr=~^t',
   ]);
 
-  final zfsOutput = await capture('zfs', ['list', '-Hp', '-o', 'name,used,avail', '-d', '0']);
-
+  final zfsOutput = await capture('zfs', [
+    'list',
+    '-Hp',
+    '-o',
+    'name,used,avail',
+    '-d',
+    '0',
+  ]);
 
   final lvsFinalList = parseThinPools(lvsOutput);
-  final dfFinalList  = parseDisks(dfOutput);
+  final dfFinalList = parseDisks(dfOutput);
   final zfsFinalList = parseZfsPools(zfsOutput);
 
-  final all =  [...dfFinalList, ...lvsFinalList, ...zfsFinalList];
+  final all = [...dfFinalList, ...lvsFinalList, ...zfsFinalList];
 
   return all;
 }
