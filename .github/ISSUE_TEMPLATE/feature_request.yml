@@ -1,0 +1,26 @@
+name: Feature idea
+description: Suggest something Vigie could do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! English or French, both are fine.
+        Vigie aims to stay a single binary, with no agent and no open port: ideas that fit this are the easiest to accept.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: The task or the problem, in your own words. How do you do it today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Vigie help?
+      description: A tab, a key, a column, a panel... Rough ideas are fine.
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup
+      description: Distribution, and anything specific (Proxmox, ZFS, a NAS, no systemd...).
